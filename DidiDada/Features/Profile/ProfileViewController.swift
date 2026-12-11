@@ -11,6 +11,9 @@ final class ProfileViewController: BaseViewController {
         ("star", "我的收藏"),
         ("clock.arrow.circlepath", "观看历史"),
         ("memories", "稍后再看"),
+        ("tv", "番剧"),
+        ("doc.text", "专栏"),
+        ("bubble.left.and.bubble.right", "私信"),
         ("gear", "设置"),
         ("info.circle", "关于滴滴哒哒")
     ]
@@ -131,20 +134,33 @@ extension ProfileViewController: UITableViewDataSource, UITableViewDelegate {
             return
         }
         switch indexPath.row {
-        case 0:
-            showToast("关注列表将在 P1 阶段接入")
-        case 1:
-            showToast("收藏夹将在 P1 阶段接入")
-        case 2:
-            showToast("观看历史将在 P1 阶段接入")
-        case 3:
-            showToast("稍后再看将在 P1 阶段接入")
+        case 0, 1, 2, 3:
+            guard let mid = Int64(AppContext.shared.cookieStore.dedeUserID), mid > 0 else {
+                AppRouter.shared.presentLogin(from: self)
+                return
+            }
+            switch indexPath.row {
+            case 0: AppRouter.shared.push(.followings(mid: mid))
+            case 1: AppRouter.shared.push(.favorites)
+            case 2: AppRouter.shared.push(.history)
+            default: AppRouter.shared.push(.watchLater)
+            }
         case 4:
+            AppRouter.shared.push(.search(scope: .bangumi))
+        case 5:
+            AppRouter.shared.push(.search(scope: .article))
+        case 6:
+            guard AppContext.shared.cookieStore.isLoggedIn else {
+                AppRouter.shared.presentLogin(from: self)
+                return
+            }
+            AppRouter.shared.push(.messages)
+        case 7:
             AppRouter.shared.push(.settings)
         default:
             showAlert(
                 title: "滴滴哒哒",
-                message: "一个使用 UIKit 重写的第三方 B 站客户端。\n开源协议：GPLv3\n当前为 P0 版本。"
+                message: "一个使用 UIKit 重写的第三方 B 站客户端。\n开源协议：GPLv3\n当前为 P0 + P1 首批。"
             )
         }
     }

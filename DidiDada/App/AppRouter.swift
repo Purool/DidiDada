@@ -6,6 +6,14 @@ enum Route {
     case user(mid: Int64)
     case comments(oid: String, type: Int)
     case settings
+    case favorites
+    case history
+    case watchLater
+    case followings(mid: Int64)
+    case followers(mid: Int64)
+    case article(cvid: Int64)
+    case search(scope: SearchType)
+    case messages
     case live(roomID: Int)
     case bangumi(seasonID: Int64)
 }
@@ -43,10 +51,26 @@ final class AppRouter {
             return CommentsViewController(oid: oid, type: type)
         case .settings:
             return SettingsViewController()
+        case .favorites:
+            return FavoriteFoldersViewController()
+        case .history:
+            return P1VideoListViewController(mode: .history)
+        case .watchLater:
+            return P1VideoListViewController(mode: .watchLater)
+        case .followings(let mid):
+            return FollowListViewController(mid: mid, kind: .followings)
+        case .followers(let mid):
+            return FollowListViewController(mid: mid, kind: .followers)
+        case .article(let cvid):
+            return ArticleViewController(cvid: cvid)
+        case .search(let scope):
+            return SearchViewController(initialScope: scope)
+        case .messages:
+            return MessageListViewController()
         case .live(let roomID):
             return PlaceholderViewController(title: "直播间 \(roomID)", message: "直播功能将在 P1 阶段接入")
         case .bangumi(let seasonID):
-            return PlaceholderViewController(title: "番剧 \(seasonID)", message: "番剧功能将在 P1 阶段接入")
+            return BangumiDetailViewController(seasonID: seasonID)
         }
     }
 

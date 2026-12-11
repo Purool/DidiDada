@@ -116,6 +116,7 @@ final class VideoDetailViewController: BaseViewController {
         makeActionButton(title: "投币", icon: "bitcoinsign.circle", action: #selector(coinTapped))
         makeActionButton(title: "分享", icon: "square.and.arrow.up", action: #selector(shareTapped))
         makeActionButton(title: "收藏", icon: "star", action: #selector(favoriteTapped))
+        makeActionButton(title: "稍后", icon: "clock", action: #selector(watchLaterTapped))
 
         descriptionLabel.font = BiliFont.body(14)
         descriptionLabel.textColor = BiliColor.textSecondary
@@ -291,8 +292,51 @@ final class VideoDetailViewController: BaseViewController {
         present(activity, animated: true)
     }
 
+    @objc private func watchLaterTapped() {
+        guard requireLogin() else { return }
+        AppContext.shared.p1Service.addWatchLater(bvid: bvid)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onSuccess: { [weak self] in
+                self?.showToast("已加入稍后再看")
+            }, onFailure: { [weak self] error in
+                self?.showError(error)
+            })
+            .disposed(by: disposeBag)
+    }
+
     @objc private func favoriteTapped() {
-        showToast("收藏夹功能将在 P1 阶段接入")
+        guard requireLogin() else { return }
+        guard let mid = Int64(AppContext.shared.cookieStore.dedeUserID), mid > 0 else { return }
+        showToast("正在加载收藏夹…")
+        AppContext.shared.p1Service.favoriteFolders(upMid: mid)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onSuccess: { [weak self] folders in
+                guard let self else { return }
+                guard !folders.isEmpty else {
+                    self.showToast("还没有收藏夹，请先在网页端创建")
+                    return
+                }
+                let sheet = UIAlertController(title: "收藏到", message: nil, preferredStyle: .actionSheet)
+                let aid = bv2av(self.bvid)
+                for folder in folders {
+                    sheet.addAction(UIAlertAction(title: "\(folder.title)（\(folder.mediaCount)）", style: .default) { [weak self] _ in
+                        guard let self else { return }
+                        AppContext.shared.p1Service.addFavorite(aid: aid, mediaID: folder.id)
+                            .observe(on: MainScheduler.instance)
+                            .subscribe(onSuccess: { [weak self] in
+                                self?.showToast("已收藏到「\(folder.title)」")
+                            }, onFailure: { [weak self] error in
+                                self?.showError(error)
+                            })
+                            .disposed(by: self.disposeBag)
+                    })
+                }
+                sheet.addAction(UIAlertAction(title: "取消", style: .cancel))
+                self.present(sheet, animated: true)
+            }, onFailure: { [weak self] error in
+                self?.showError(error)
+            })
+            .disposed(by: disposeBag)
     }
 
     @objc private func authorTapped() {

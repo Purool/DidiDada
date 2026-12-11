@@ -37,6 +37,9 @@ final class UserViewController: BaseViewController {
         stateView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }
+        if let myMid = Int64(AppContext.shared.cookieStore.dedeUserID), myMid != mid, AppContext.shared.cookieStore.isLoggedIn {
+            navigationItem.rightBarButtonItem = UIBarButtonItem(title: "私信", style: .plain, target: self, action: #selector(messageTapped))
+        }
         stateView.onRetry = { [weak self] in
             self?.load()
         }
@@ -47,6 +50,14 @@ final class UserViewController: BaseViewController {
 
         headerView.onFollow = { [weak self] in
             self?.toggleFollow()
+        }
+        headerView.onFollowing = { [weak self] in
+            guard let self else { return }
+            AppRouter.shared.push(.followings(mid: self.mid))
+        }
+        headerView.onFollowers = { [weak self] in
+            guard let self else { return }
+            AppRouter.shared.push(.followers(mid: self.mid))
         }
         tableView.tableHeaderView = headerView
 
@@ -132,10 +143,23 @@ final class UserViewController: BaseViewController {
                 snapshot.appendSections([0])
                 snapshot.appendItems(videos, toSection: 0)
                 self.dataSource.apply(snapshot, animatingDifferences: true)
-            }, onFailure: { [weak self] _ in
+            }, onFailure: { [weak self] error in
                 self?.refreshController.endRefreshing()
+                if let biliError = error as? BiliError, case .riskControl = biliError {
+                    self?.showToast("投稿加载失败，请稍后重试")
+                }
             })
             .disposed(by: disposeBag)
+    }
+
+    @objc private func messageTapped() {
+        guard AppContext.shared.cookieStore.isLoggedIn else {
+            AppRouter.shared.presentLogin(from: self)
+            return
+        }
+        let chat = ChatViewController(talkerID: mid, name: profile?.name ?? "私信")
+        chat.hidesBottomBarWhenPushed = true
+        navigationController?.pushViewController(chat, animated: true)
     }
 
     private func toggleFollow() {
@@ -168,12 +192,16 @@ extension UserViewController: UITableViewDelegate {
 
 final class UserHeaderView: UIView {
     var onFollow: (() -> Void)?
+    var onFollowing: (() -> Void)?
+    var onFollowers: (() -> Void)?
 
     private let avatarView = UIImageView()
     private let nameLabel = UILabel()
     private let signLabel = UILabel()
     private let statsLabel = UILabel()
     private let followButton = UIButton(type: .system)
+    private let followingButton = UIButton(type: .system)
+    private let followersButton = UIButton(type: .system)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -200,7 +228,19 @@ final class UserHeaderView: UIView {
         followButton.contentEdgeInsets = UIEdgeInsets(top: 6, left: 16, bottom: 6, right: 16)
         followButton.addTarget(self, action: #selector(followTapped), for: .touchUpInside)
 
-        addSubviews(avatarView, nameLabel, signLabel, statsLabel, followButton)
+        [followingButton, followersButton].forEach {
+            $0.titleLabel?.font = BiliFont.caption(12)
+            $0.setTitleColor(BiliColor.textSecondary, for: .normal)
+            $0.backgroundColor = BiliColor.bgElevated
+            $0.layer.cornerRadius = 15
+            $0.contentEdgeInsets = UIEdgeInsets(top: 6, left: 12, bottom: 6, right: 12)
+        }
+        followingButton.setTitle("关注列表", for: .normal)
+        followingButton.addTarget(self, action: #selector(followingTapped), for: .touchUpInside)
+        followersButton.setTitle("粉丝列表", for: .normal)
+        followersButton.addTarget(self, action: #selector(followersTapped), for: .touchUpInside)
+
+        addSubviews(avatarView, nameLabel, signLabel, statsLabel, followButton, followingButton, followersButton)
         avatarView.snp.makeConstraints { make in
             make.leading.equalToSuperview().offset(20)
             make.top.equalToSuperview().offset(24)
@@ -227,6 +267,17 @@ final class UserHeaderView: UIView {
             make.height.equalTo(30)
             make.width.equalTo(82)
         }
+        followingButton.snp.makeConstraints { make in
+            make.leading.equalTo(followButton.snp.trailing).offset(8)
+            make.centerY.equalTo(followButton)
+            make.height.equalTo(30)
+        }
+        followersButton.snp.makeConstraints { make in
+            make.leading.equalTo(followingButton.snp.trailing).offset(8)
+            make.centerY.equalTo(followButton)
+            make.height.equalTo(30)
+            make.trailing.lessThanOrEqualToSuperview().offset(-20)
+        }
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -247,5 +298,13 @@ final class UserHeaderView: UIView {
 
     @objc private func followTapped() {
         onFollow?()
+    }
+
+    @objc private func followingTapped() {
+        onFollowing?()
+    }
+
+    @objc private func followersTapped() {
+        onFollowers?()
     }
 }
