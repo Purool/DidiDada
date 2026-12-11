@@ -6,6 +6,8 @@ import SwifterSwift
 enum SearchResultItem: Hashable {
     case video(VideoItem)
     case user(UserItem)
+    case bangumi(BangumiSummary)
+    case article(ArticleSummary)
 }
 
 final class SearchViewModel {
@@ -129,6 +131,10 @@ final class SearchViewModel {
                     items = (data.result ?? []).compactMap { VideoMapper.video(from: $0) }.map { .video($0) }
                 case .user:
                     items = (data.result ?? []).compactMap { VideoMapper.user(from: $0) }.map { .user($0) }
+                case .bangumi:
+                    items = (data.result ?? []).compactMap(P1Mapper.bangumi).map { .bangumi($0) }
+                case .article:
+                    items = (data.result ?? []).compactMap(P1Mapper.article).map { .article($0) }
                 }
                 if requestedPage == 1 {
                     self.resultsRelay.accept(items)

@@ -29,17 +29,23 @@ final class BiliClient {
         queryString(for: endpoint).flatMap { [weak self] query -> Single<T> in
             guard let self else { return .error(BiliError.unknown) }
             let url = endpoint.baseURL + endpoint.path + (query.isEmpty ? "" : "?" + query)
+            let started = CFAbsoluteTimeGetCurrent()
+            AppLog.debug("➡️ \(endpoint.method.rawValue) \(endpoint.path)")
             return self.session.rx.responseData(endpoint.method, url, headers: self.headers(for: endpoint))
                 .asSingle()
                 .flatMap { response, data -> Single<T> in
+                    let elapsed = Int((CFAbsoluteTimeGetCurrent() - started) * 1000)
                     if response.statusCode == 412 {
+                        AppLog.error("❌ \(endpoint.path) HTTP 412 \(elapsed)ms")
                         return .error(BiliError.riskControl)
                     }
                     if response.statusCode >= 400 {
+                        AppLog.error("❌ \(endpoint.path) HTTP \(response.statusCode) \(elapsed)ms")
                         return .error(BiliError.http(response.statusCode))
                     }
                     do {
                         let envelope = try JSONDecoder().decode(BiliResponse<T>.self, from: data)
+                        AppLog.debug("✅ \(endpoint.path) HTTP \(response.statusCode) code=\(envelope.code) \(elapsed)ms")
                         if envelope.code != 0 {
                             if envelope.code == -352 && !retried {
                                 self.keyStore.invalidate()
@@ -52,11 +58,17 @@ final class BiliClient {
                         }
                         return .just(value)
                     } catch {
+                        let body = String(data: data.prefix(300), encoding: .utf8) ?? ""
+                        AppLog.error("❌ \(endpoint.path) decode failed: \(error) body=\(body)")
                         return .error(BiliError.decoding(error))
                     }
                 }
                 .catch { error in
-                    if let biliError = error as? BiliError { return Single.error(biliError) }
+                    if let biliError = error as? BiliError {
+                        AppLog.error("❌ \(endpoint.path) \(biliError.errorDescription ?? "unknown")")
+                        return Single.error(biliError)
+                    }
+                    AppLog.error("❌ \(endpoint.path) network: \(error)")
                     return .error(BiliError.network(error))
                 }
         }
@@ -66,9 +78,12 @@ final class BiliClient {
         queryString(for: endpoint).flatMap { [weak self] query -> Single<Any> in
             guard let self else { return .error(BiliError.unknown) }
             let url = endpoint.baseURL + endpoint.path + (query.isEmpty ? "" : "?" + query)
+            let started = CFAbsoluteTimeGetCurrent()
+            AppLog.debug("➡️ \(endpoint.method.rawValue) \(endpoint.path) (JSON)")
             return self.session.rx.responseData(endpoint.method, url, headers: self.headers(for: endpoint))
                 .asSingle()
                 .flatMap { response, data -> Single<Any> in
+                    AppLog.debug("✅ \(endpoint.path) HTTP \(response.statusCode) \(Int((CFAbsoluteTimeGetCurrent() - started) * 1000))ms (JSON)")
                     if response.statusCode == 412 { return .error(BiliError.riskControl) }
                     if response.statusCode >= 400 { return .error(BiliError.http(response.statusCode)) }
                     guard let object = try? JSONSerialization.jsonObject(with: data) else {
@@ -95,24 +110,35 @@ final class BiliClient {
     // MARK: - Actions
 
     func post(path: String, parameters: [String: Any], referer: String) -> Single<Void> {
+        post(url: "https://api.bilibili.com" + path, parameters: parameters, referer: referer)
+    }
+
+    func post(url: String, parameters: [String: Any], referer: String) -> Single<Void> {
         var params = parameters
         if !cookieStore.biliJct.isEmpty {
             params["csrf"] = cookieStore.biliJct
         }
-        let url = "https://api.bilibili.com" + path
+        let started = CFAbsoluteTimeGetCurrent()
+        AppLog.debug("➡️ POST \(url)")
         var headers = defaultHeaders(referer: referer)
+        if url.contains("api.vc.bilibili.com") {
+            headers["User-Agent"] = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+            headers["Origin"] = "https://message.bilibili.com"
+        }
         if !cookieStore.cookieHeader.isEmpty {
             headers.add(name: "Cookie", value: cookieStore.cookieHeader)
         }
         return session.rx.responseData(.post, url, parameters: params, encoding: URLEncoding.httpBody, headers: headers)
             .asSingle()
             .flatMap { response, data -> Single<Void> in
+                let elapsed = Int((CFAbsoluteTimeGetCurrent() - started) * 1000)
                 if response.statusCode == 412 { return .error(BiliError.riskControl) }
                 if response.statusCode >= 400 { return .error(BiliError.http(response.statusCode)) }
                 guard let dictionary = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
                     return .error(BiliError.noData)
                 }
                 let code = dictionary["code"] as? Int ?? -1
+                AppLog.debug("✅ POST \(url) HTTP \(response.statusCode) code=\(code) \(elapsed)ms")
                 if code == 0 { return .just(()) }
                 return .error(BiliError.api(code: code, message: dictionary["message"] as? String ?? ""))
             }
@@ -152,6 +178,40 @@ final class BiliClient {
              referer: "https://www.bilibili.com/")
     }
 
+    func getJSON(url: String, referer: String) -> Single<[String: Any]> {
+        var headers = defaultHeaders(referer: referer)
+        headers["User-Agent"] = "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        if url.contains("api.vc.bilibili.com") {
+            headers["Origin"] = "https://message.bilibili.com"
+        }
+        if !cookieStore.cookieHeader.isEmpty {
+            headers.add(name: "Cookie", value: cookieStore.cookieHeader)
+        }
+        let started = CFAbsoluteTimeGetCurrent()
+        AppLog.debug("➡️ GET \(url)")
+        return session.rx.responseData(.get, url, headers: headers)
+            .asSingle()
+            .map { response, data -> [String: Any] in
+                AppLog.debug("✅ GET \(url) HTTP \(response.statusCode) \(Int((CFAbsoluteTimeGetCurrent() - started) * 1000))ms")
+                guard response.statusCode < 400 else {
+                    throw BiliError.http(response.statusCode)
+                }
+                guard let dictionary = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
+                    throw BiliError.noData
+                }
+                if let code = dictionary["code"] as? Int, code != 0 {
+                    AppLog.error("❌ GET \(url) code=\(code) message=\(dictionary["message"] as? String ?? "")")
+                    throw BiliError.api(code: code, message: dictionary["message"] as? String ?? "")
+                }
+                return dictionary
+            }
+            .catch { error in
+                if let biliError = error as? BiliError { return Single.error(biliError) }
+                AppLog.error("❌ GET \(url) network: \(error)")
+                return Single.error(BiliError.network(error))
+            }
+    }
+
     func ensureBuvid() {
         guard cookieStore.buvid3.isEmpty else { return }
         let headers = defaultHeaders(referer: "https://www.bilibili.com/")
@@ -182,6 +242,10 @@ final class BiliClient {
 
     private func headers(for endpoint: BiliEndpoint) -> HTTPHeaders {
         var headers = defaultHeaders(referer: endpoint.referer)
+        headers["User-Agent"] = endpoint.userAgent
+        if endpoint.isSpaceEndpoint {
+            headers["Origin"] = "https://space.bilibili.com"
+        }
         if !cookieStore.cookieHeader.isEmpty {
             headers.add(name: "Cookie", value: cookieStore.cookieHeader)
         }

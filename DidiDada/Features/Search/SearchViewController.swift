@@ -7,11 +7,14 @@ import SwifterSwift
 private enum SearchDisplayItem: Hashable {
     case video(VideoItem)
     case user(UserItem)
+    case bangumi(BangumiSummary)
+    case article(ArticleSummary)
     case hotWord(String)
     case history(String)
 }
 
 final class SearchViewController: BaseViewController {
+    private let initialScope: SearchType?
     private let viewModel = SearchViewModel()
     private let searchRelay = PublishRelay<String>()
     private let loadMoreRelay = PublishRelay<Void>()
@@ -27,16 +30,23 @@ final class SearchViewController: BaseViewController {
     private var currentResults: [SearchDisplayItem] = []
     private var isSearching = false
 
+    init(initialScope: SearchType? = nil) {
+        self.initialScope = initialScope
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
     override func setupUI() {
         title = "搜索"
         navigationItem.largeTitleDisplayMode = .never
-        searchBar.placeholder = "搜索视频、UP 主"
+        searchBar.placeholder = "搜索视频、UP 主、番剧、专栏"
         searchBar.searchBarStyle = .minimal
         searchBar.delegate = self
         searchBar.searchTextField.backgroundColor = BiliColor.bgCard
         searchBar.searchTextField.textColor = BiliColor.textPrimary
 
-        segmented.selectedSegmentIndex = 0
+        segmented.selectedSegmentIndex = initialScope.flatMap { SearchType.allCases.firstIndex(of: $0) } ?? 0
         segmented.selectedSegmentTintColor = BiliColor.brand
         segmented.addTarget(self, action: #selector(scopeChanged), for: .valueChanged)
 
@@ -49,6 +59,7 @@ final class SearchViewController: BaseViewController {
         tableView.applyFloatingTabBarInset()
         tableView.register(VideoRowCell.self, forCellReuseIdentifier: VideoRowCell.reuseID)
         tableView.register(UserCell.self, forCellReuseIdentifier: UserCell.reuseID)
+        tableView.register(SearchResultCell.self, forCellReuseIdentifier: SearchResultCell.reuseID)
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "TextCell")
 
         let stack = UIStackView(arrangedSubviews: [searchBar, segmented])
@@ -84,6 +95,22 @@ final class SearchViewController: BaseViewController {
             case .user(let user):
                 let cell = tableView.dequeueReusableCell(withIdentifier: UserCell.reuseID, for: indexPath) as! UserCell
                 cell.configure(with: user)
+                return cell
+            case .bangumi(let bangumi):
+                let cell = tableView.dequeueReusableCell(withIdentifier: SearchResultCell.reuseID, for: indexPath) as! SearchResultCell
+                cell.configure(
+                    title: bangumi.title,
+                    coverURL: bangumi.coverURL,
+                    meta: [bangumi.style, bangumi.area, bangumi.score > 0 ? String(format: "%.1f 分", bangumi.score) : nil].compactMap { $0 }.joined(separator: " · ")
+                )
+                return cell
+            case .article(let article):
+                let cell = tableView.dequeueReusableCell(withIdentifier: SearchResultCell.reuseID, for: indexPath) as! SearchResultCell
+                cell.configure(
+                    title: article.title,
+                    coverURL: article.coverURL,
+                    meta: "\(article.category) · \(article.viewCount.compactText) 阅读"
+                )
                 return cell
             case .hotWord(let word), .history(let word):
                 let cell = tableView.dequeueReusableCell(withIdentifier: "TextCell", for: indexPath)
@@ -131,6 +158,9 @@ final class SearchViewController: BaseViewController {
             })
             .disposed(by: disposeBag)
 
+        if let initialScope {
+            scopeRelay.accept(initialScope)
+        }
         loadHistory()
         viewModel.loadHotWords()
         showDiscovery()
@@ -172,6 +202,8 @@ final class SearchViewController: BaseViewController {
             switch item {
             case .video(let video): return .video(video)
             case .user(let user): return .user(user)
+            case .bangumi(let bangumi): return .bangumi(bangumi)
+            case .article(let article): return .article(article)
             }
         }
         var snapshot = NSDiffableDataSourceSnapshot<Int, SearchDisplayItem>()
@@ -238,7 +270,7 @@ extension SearchViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         guard let item = dataSource.itemIdentifier(for: indexPath) else { return 95 }
         switch item {
-        case .video: return 95
+        case .video, .bangumi, .article: return 95
         case .user: return 78
         case .hotWord, .history: return 48
         }
@@ -257,9 +289,73 @@ extension SearchViewController: UITableViewDelegate {
             AppRouter.shared.push(.video(bvid: video.bvid))
         case .user(let user):
             AppRouter.shared.push(.user(mid: user.mid))
+        case .bangumi(let bangumi):
+            AppRouter.shared.push(.bangumi(seasonID: bangumi.seasonID))
+        case .article(let article):
+            AppRouter.shared.push(.article(cvid: article.cvid))
         case .hotWord(let word), .history(let word):
             searchBar.text = word
             submitSearch()
         }
+    }
+}
+
+
+final class SearchResultCell: UITableViewCell {
+    static let reuseID = "SearchResultCell"
+
+    private let coverView = UIImageView()
+    private let titleLabel = UILabel()
+    private let metaLabel = UILabel()
+
+    override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
+        super.init(style: style, reuseIdentifier: reuseIdentifier)
+        backgroundColor = BiliColor.bgCard
+        selectionStyle = .none
+
+        coverView.contentMode = .scaleAspectFill
+        coverView.clipsToBounds = true
+        coverView.layer.cornerRadius = 6
+        coverView.backgroundColor = BiliColor.skeleton
+
+        titleLabel.font = BiliFont.body(14, weight: .medium)
+        titleLabel.textColor = BiliColor.textPrimary
+        titleLabel.numberOfLines = 2
+
+        metaLabel.font = BiliFont.caption(11)
+        metaLabel.textColor = BiliColor.textTertiary
+        metaLabel.numberOfLines = 1
+
+        contentView.addSubviews(coverView, titleLabel, metaLabel)
+        coverView.snp.makeConstraints { make in
+            make.leading.equalToSuperview().offset(16)
+            make.centerY.equalToSuperview()
+            make.width.equalTo(126)
+            make.height.equalTo(71)
+        }
+        titleLabel.snp.makeConstraints { make in
+            make.leading.equalTo(coverView.snp.trailing).offset(10)
+            make.trailing.equalToSuperview().offset(-16)
+            make.top.equalTo(coverView).offset(2)
+        }
+        metaLabel.snp.makeConstraints { make in
+            make.leading.equalTo(titleLabel)
+            make.trailing.equalTo(titleLabel)
+            make.top.equalTo(titleLabel.snp.bottom).offset(6)
+        }
+    }
+
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    func configure(title: String, coverURL: URL?, meta: String) {
+        titleLabel.text = title
+        metaLabel.text = meta
+        coverView.setBiliImage(url: coverURL, targetSize: CGSize(width: 130, height: 73))
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        coverView.kf.cancelDownloadTask()
+        coverView.image = nil
     }
 }

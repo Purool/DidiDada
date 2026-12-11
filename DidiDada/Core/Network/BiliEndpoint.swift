@@ -4,11 +4,15 @@ import Alamofire
 enum SearchType: String, CaseIterable {
     case video
     case user = "bili_user"
+    case bangumi = "media_bangumi"
+    case article
 
     var title: String {
         switch self {
         case .video: return "视频"
         case .user: return "用户"
+        case .bangumi: return "番剧"
+        case .article: return "专栏"
         }
     }
 }
@@ -26,6 +30,10 @@ enum BiliEndpoint {
     case likeStatus(bvid: String)
     case coinCount(bvid: String)
     case favFolders(rid: Int64)
+    case createdFavorites(upMid: Int64)
+    case favoriteItems(mediaID: Int64, page: Int)
+    case history(page: Int)
+    case watchLater
     case comments(oid: String, type: Int, page: Int)
     case dynamicFeed(offset: String?, page: Int)
     case userInfo(mid: Int64)
@@ -62,7 +70,10 @@ enum BiliEndpoint {
         case .online: return "/x/player/online/total"
         case .likeStatus: return "/x/web-interface/archive/has/like"
         case .coinCount: return "/x/web-interface/archive/coins"
-        case .favFolders: return "/x/v3/fav/folder/created/list-all"
+        case .favFolders, .createdFavorites: return "/x/v3/fav/folder/created/list-all"
+        case .favoriteItems: return "/x/v3/fav/resource/list"
+        case .history: return "/x/v2/history"
+        case .watchLater: return "/x/v2/history/toview"
         case .comments: return "/x/v2/reply"
         case .dynamicFeed: return "/x/polymer/web-dynamic/v1/feed/all"
         case .userInfo: return "/x/space/wbi/acc/info"
@@ -115,6 +126,14 @@ enum BiliEndpoint {
             return ["bvid": bvid]
         case .favFolders(let rid):
             return ["rid": String(rid), "type": "2"]
+        case .createdFavorites(let upMid):
+            return ["up_mid": String(upMid), "type": "2"]
+        case .favoriteItems(let mediaID, let page):
+            return ["media_id": String(mediaID), "ps": "20", "pn": String(page)]
+        case .history(let page):
+            return ["ps": "20", "pn": String(page)]
+        case .watchLater:
+            return [:]
         case .comments(let oid, let type, let page):
             return ["type": String(type), "oid": oid, "sort": "1", "ps": "20", "pn": String(page)]
         case .dynamicFeed(let offset, let page):
@@ -128,7 +147,14 @@ enum BiliEndpoint {
         case .relation(let mid):
             return ["fid": String(mid)]
         case .userVideos(let mid, let page):
-            return ["mid": String(mid), "ps": "50", "pn": String(page), "order": "pubdate"]
+            return [
+                "mid": String(mid),
+                "ps": "50",
+                "pn": String(page),
+                "dm_img_list": "[]",
+                "dm_img_str": "V2ViR0wgMS4wIChPcGVuR0wgRVMgMi4wIENocm9taXVtKQ",
+                "dm_cover_img_str": "VjNEIDQuMkJyb2FkY2"
+            ]
         case .followings(let mid, let page), .followers(let mid, let page):
             return ["vmid": String(mid), "ps": "50", "pn": String(page), "order_type": ""]
         }
@@ -145,7 +171,7 @@ enum BiliEndpoint {
 
     var requiresCookie: Bool {
         switch self {
-        case .nav, .comments, .dynamicFeed, .userVideos, .followings, .followers, .favFolders:
+        case .nav, .comments, .dynamicFeed, .userVideos, .followings, .followers, .favFolders, .createdFavorites, .favoriteItems, .history, .watchLater:
             return true
         default:
             return false
@@ -158,7 +184,11 @@ enum BiliEndpoint {
             return "https://www.bilibili.com/video/\(bvid)/"
         case .dynamicFeed:
             return "https://t.bilibili.com/"
-        case .userCard, .userInfo, .userVideos, .followings, .followers:
+        case .userVideos(let mid, _):
+            return "https://space.bilibili.com/\(mid)/video"
+        case .userInfo(let mid), .followings(let mid, _), .followers(let mid, _):
+            return "https://space.bilibili.com/\(mid)"
+        case .userCard:
             return "https://space.bilibili.com/"
         default:
             return "https://www.bilibili.com/"
@@ -166,4 +196,20 @@ enum BiliEndpoint {
     }
 
     var method: HTTPMethod { .get }
+
+    var isSpaceEndpoint: Bool {
+        switch self {
+        case .userInfo, .userVideos, .followings, .followers:
+            return true
+        default:
+            return false
+        }
+    }
+
+    var userAgent: String {
+        if isSpaceEndpoint {
+            return "Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
+        return "Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1"
+    }
 }

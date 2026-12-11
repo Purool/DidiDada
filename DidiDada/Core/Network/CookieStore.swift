@@ -53,6 +53,7 @@ final class CookieStore {
     private(set) var buvid3: String = ""
     private(set) var buvid4: String = ""
     private(set) var biliTicket: String = ""
+    private(set) var buvidFp: String = "e651c1a382430ea93631e09474e0b395"
 
     init() {
         sessdata = KeychainStore.get("SESSDATA") ?? ""
@@ -75,6 +76,7 @@ final class CookieStore {
         if !buvid3.isEmpty { values.append("buvid3=\(buvid3)") }
         if !buvid4.isEmpty { values.append("buvid4=\(buvid4)") }
         if !biliTicket.isEmpty { values.append("bili_ticket=\(biliTicket)") }
+        if !buvidFp.isEmpty { values.append("buvid_fp=\(buvidFp)") }
         return values.joined(separator: "; ")
     }
 

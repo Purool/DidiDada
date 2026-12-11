@@ -242,12 +242,38 @@ struct SearchResultDTO: Decodable {
     let fans: FlexibleInt?
     let videos: FlexibleInt?
     let usign: String?
+    // bangumi
+    let seasonID: FlexibleInt?
+    let mediaID: FlexibleInt?
+    let orgTitle: String?
+    let areas: String?
+    let styles: String?
+    let desc: String?
+    let cover: String?
+    let mediaScore: MediaScoreDTO?
+    let eps: [SearchBangumiEpDTO]?
+    // article
+    let articleID: FlexibleInt?
+    let imageUrls: [String]?
+    let categoryName: String?
+    let view: FlexibleInt?
+    let like: FlexibleInt?
 
     enum CodingKeys: String, CodingKey {
         case bvid, title, pic, author, play
         case videoReview = "video_review"
         case duration, pubdate
         case mid, uname, upic, fans, videos, usign
+        case seasonID = "season_id"
+        case mediaID = "media_id"
+        case orgTitle = "org_title"
+        case areas, styles, desc, cover
+        case mediaScore = "media_score"
+        case eps
+        case articleID = "id"
+        case imageUrls = "image_urls"
+        case categoryName = "category_name"
+        case view, like
     }
 }
 
@@ -482,6 +508,30 @@ struct LevelInfoDTO: Decodable {
 
 // MARK: - DTO mapping
 
+struct MediaScoreDTO: Decodable {
+    let score: Double?
+    let userCount: FlexibleInt?
+
+    enum CodingKeys: String, CodingKey {
+        case score
+        case userCount = "user_count"
+    }
+}
+
+struct SearchBangumiEpDTO: Decodable {
+    let id: FlexibleInt?
+    let cover: String?
+    let title: String?
+    let indexTitle: String?
+    let longTitle: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id, cover, title
+        case indexTitle = "index_title"
+        case longTitle = "long_title"
+    }
+}
+
 enum VideoMapper {
     static func url(from string: String?) -> URL? {
         guard var value = string, !value.isEmpty else { return nil }
@@ -555,6 +605,20 @@ enum VideoMapper {
             .replacingOccurrences(of: "</em>", with: "")
             .replacingOccurrences(of: "&amp;", with: "&")
             .replacingOccurrences(of: "&quot;", with: "\"")
+    }
+
+    static func relativeTime(_ timestamp: Int) -> String {
+        guard timestamp > 0 else { return "" }
+        let date = Date(timeIntervalSince1970: TimeInterval(timestamp))
+        let formatter = DateFormatter()
+        if Calendar.current.isDateInToday(date) {
+            formatter.dateFormat = "HH:mm"
+        } else if Calendar.current.isDateInYesterday(date) {
+            formatter.dateFormat = "昨天"
+        } else {
+            formatter.dateFormat = "MM-dd"
+        }
+        return formatter.string(from: date)
     }
 
     static func secondsText(_ seconds: Int) -> String {
