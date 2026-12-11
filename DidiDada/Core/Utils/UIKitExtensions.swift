@@ -28,11 +28,16 @@ extension UIScrollView {
 }
 
 extension UIImageView {
-    func setBiliImage(url: URL?, placeholder: UIImage? = nil) {
+    func setBiliImage(url: URL?, placeholder: UIImage? = nil, targetSize: CGSize? = nil) {
+        let fallback = CGSize(width: 320, height: 180)
+        let boundsSize = bounds.size
+        let size = targetSize ?? ((boundsSize.width > 1 && boundsSize.height > 1) ? boundsSize : fallback)
         kf.setImage(
             with: url,
             placeholder: placeholder ?? UIImage(systemName: "photo"),
             options: [
+                .processor(ResizingImageProcessor(referenceSize: size, mode: .aspectFill)),
+                .scaleFactor(UIScreen.main.scale),
                 .transition(.fade(0.15)),
                 .requestModifier(AnyModifier { request in
                     var request = request

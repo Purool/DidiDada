@@ -227,7 +227,7 @@ final class ProfileHeaderView: UIView {
     func configure(name: String, sign: String, faceURL: URL?) {
         nameLabel.text = name
         signLabel.text = sign
-        avatarView.setBiliImage(url: faceURL, placeholder: UIImage(systemName: "person.crop.circle.fill"))
+        avatarView.setBiliImage(url: faceURL, placeholder: UIImage(systemName: "person.crop.circle.fill"), targetSize: CGSize(width: 64, height: 64))
         actionButton.isHidden = AppContext.shared.cookieStore.isLoggedIn
     }
 

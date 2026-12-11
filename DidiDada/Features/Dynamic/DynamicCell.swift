@@ -123,7 +123,7 @@ final class DynamicCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func configure(with item: DynamicItem) {
-        avatarView.setBiliImage(url: item.avatarURL)
+        avatarView.setBiliImage(url: item.avatarURL, targetSize: CGSize(width: 36, height: 36))
         nameLabel.text = item.author
         timeLabel.text = item.timeText
         contentLabel.text = item.text
@@ -131,7 +131,7 @@ final class DynamicCell: UITableViewCell {
 
         if let first = item.imageURLs.first {
             imageContainer.isHidden = false
-            postImageView.setBiliImage(url: first)
+            postImageView.setBiliImage(url: first, targetSize: CGSize(width: 400, height: 220))
             if item.imageURLs.count > 1 {
                 moreLabel.isHidden = false
                 moreLabel.text = "+\(item.imageURLs.count - 1)"
@@ -144,7 +144,7 @@ final class DynamicCell: UITableViewCell {
 
         if let video = item.video {
             videoContainer.isHidden = false
-            videoCover.setBiliImage(url: video.coverURL)
+            videoCover.setBiliImage(url: video.coverURL, targetSize: CGSize(width: 112, height: 63))
             videoTitle.text = video.title
             videoUp.text = video.upName
         } else {

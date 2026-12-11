@@ -86,7 +86,7 @@ final class VideoCardCell: UICollectionViewCell {
     }
 
     func configure(with item: VideoItem) {
-        coverView.setBiliImage(url: item.coverURL)
+        coverView.setBiliImage(url: item.coverURL, targetSize: CGSize(width: 220, height: 124))
         titleLabel.text = item.title
         upLabel.text = item.upName
         durationLabel.text = item.duration
@@ -165,7 +165,7 @@ final class VideoRowCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func configure(with item: VideoItem) {
-        coverView.setBiliImage(url: item.coverURL)
+        coverView.setBiliImage(url: item.coverURL, targetSize: CGSize(width: 130, height: 73))
         titleLabel.text = item.title
         metaLabel.text = "\(item.upName) · \(item.viewCount.compactText) 播放"
         if let rank = item.rank {
@@ -238,7 +238,7 @@ final class UserCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func configure(with item: UserItem) {
-        avatarView.setBiliImage(url: item.faceURL)
+        avatarView.setBiliImage(url: item.faceURL, targetSize: CGSize(width: 48, height: 48))
         nameLabel.text = item.name
         metaLabel.text = "\(item.fans.compactText) 粉丝 · \(item.videoCount) 投稿"
         signLabel.text = item.sign

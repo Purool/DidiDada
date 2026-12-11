@@ -192,7 +192,7 @@ final class CommentCell: UITableViewCell {
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
     func configure(with item: CommentItem) {
-        avatarView.setBiliImage(url: item.avatarURL)
+        avatarView.setBiliImage(url: item.avatarURL, targetSize: CGSize(width: 34, height: 34))
         nameLabel.text = item.name
         metaLabel.text = [item.location, item.ctime > 0 ? relativeTime(item.ctime) : nil].compactMap { $0 }.joined(separator: " · ")
         messageLabel.text = item.message

@@ -235,7 +235,7 @@ final class UserHeaderView: UIView {
         nameLabel.text = profile.name
         signLabel.text = profile.sign
         statsLabel.text = "\(profile.following.compactText) 关注 · \(profile.fans.compactText) 粉丝 · Lv\(profile.level)"
-        avatarView.setBiliImage(url: profile.faceURL, placeholder: UIImage(systemName: "person.crop.circle.fill"))
+        avatarView.setBiliImage(url: profile.faceURL, placeholder: UIImage(systemName: "person.crop.circle.fill"), targetSize: CGSize(width: 80, height: 80))
         updateFollowed(profile.isFollowed)
     }
 

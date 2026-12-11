@@ -331,7 +331,7 @@ final class RelatedVideoView: UIView {
         cover.clipsToBounds = true
         cover.layer.cornerRadius = 6
         cover.backgroundColor = BiliColor.skeleton
-        cover.setBiliImage(url: video.coverURL)
+        cover.setBiliImage(url: video.coverURL, targetSize: CGSize(width: 130, height: 73))
         titleLabel.text = video.title
         titleLabel.font = BiliFont.body(13, weight: .medium)
         titleLabel.textColor = BiliColor.textPrimary
