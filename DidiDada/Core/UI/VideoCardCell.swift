@@ -237,10 +237,10 @@ final class UserCell: UITableViewCell {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
-    func configure(with item: UserItem) {
+    func configure(with item: UserItem, metaText: String? = nil) {
         avatarView.setBiliImage(url: item.faceURL, targetSize: CGSize(width: 48, height: 48))
         nameLabel.text = item.name
-        metaLabel.text = "\(item.fans.compactText) 粉丝 · \(item.videoCount) 投稿"
+        metaLabel.text = metaText ?? "\(item.fans.compactText) 粉丝 · \(item.videoCount) 投稿"
         signLabel.text = item.sign
         signLabel.isHidden = item.sign.isEmpty
     }

@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		03D35951BB7D884459A1A114 /* LoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 700AB8EAAF10FAA972A73C19 /* LoginService.swift */; };
+		059FEE29E7E25983847BBA1F /* P1VideoListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FDC17A2AD56934F02E2A566 /* P1VideoListViewController.swift */; };
 		0D64E4F3755D67B1890B1C24 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E132615A0D23F8DC7A1405A0 /* Assets.xcassets */; };
 		0DF89D3B5925A13D93392C86 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95F30B356122F028591F /* BaseViewController.swift */; };
 		1BD17B997F0F5E1A88732627 /* BiliClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EDD7FC86B9FFEAE28B99A /* BiliClient.swift */; };
@@ -16,13 +17,19 @@
 		2C53EAEBC0F287D0C1A9DD08 /* BiliError.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCE9A815FB22918926AE788E /* BiliError.swift */; };
 		30E0AD98ECF9F48425B9EAF9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB7C7204C70B60F1D65594F /* SceneDelegate.swift */; };
 		33F31B37E7BD93B6E4A558FB /* AppContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E885F159A7047A7490AC68D /* AppContext.swift */; };
+		34F831EC008146D13EF6DDD1 /* P1Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = D701F21A6C823ACFF3129E8F /* P1Models.swift */; };
 		35AB63655F3FCF44E156DDE8 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5154FE79EF3877110F0C5C /* SearchViewModel.swift */; };
 		35CD115B3778D135FD8A41CF /* Pods_DidiDada.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 23E7C80DDCA321DFBC324649 /* Pods_DidiDada.framework */; };
+		392ACCBE04FE3CCB0DB505BD /* MessageListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B460AD6B47A8B5933CF28429 /* MessageListViewController.swift */; };
+		3E3C8038053F3D5F00AC1B6F /* FavoriteFoldersViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C35493C4C35E8D3F0C327C3A /* FavoriteFoldersViewController.swift */; };
 		43ECD688AAF2D20F4B67629E /* DynamicViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5738338D3039654B8CFC89 /* DynamicViewController.swift */; };
 		49CEAE94DE244A6DEABDFCC4 /* WBISigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DCA1E2917CB77BD853CD54 /* WBISigner.swift */; };
 		4A24A7BF65827C7B30CCDA0A /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28461052071F17FA1433AD3 /* LoginViewController.swift */; };
 		589CD361A5C46F1342A2D085 /* BiliModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A462F5E8B4411DFFAF6E0D2 /* BiliModels.swift */; };
 		59612B38EF55E084C12C24BF /* BiliEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3318EE18979C59A40E19CC /* BiliEndpoint.swift */; };
+		664872035DA84024C97F5EDA /* AppLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5CC0761BCC3D27176F27D40 /* AppLog.swift */; };
+		6D5E5AA28BA8995503D4A7BC /* P1Service.swift in Sources */ = {isa = PBXBuildFile; fileRef = D42ED641E3F888418364599B /* P1Service.swift */; };
+		76888A2EB0AA59ABA4DA29AC /* BangumiDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D28C6263E0AD2F7338DA3B0E /* BangumiDetailViewController.swift */; };
 		76FE89DD73B382C4F29E9A89 /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95451EDCBE60B1A7CA42B793 /* UserViewController.swift */; };
 		7F078F347AE717C37FB1AB97 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD253EB613538EB183AB06CF /* HomeViewModel.swift */; };
 		8509BBEC09F546A428943916 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 27290D80D06A97AE48E9AC71 /* Foundation.framework */; };
@@ -34,14 +41,18 @@
 		A5AB8C867814F3F675EF6E0A /* BiliColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA96DE9DEBD4D44810D24002 /* BiliColor.swift */; };
 		A68C6140A16E045B63A7F469 /* DynamicCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7305706F1B0143627758DD /* DynamicCell.swift */; };
 		AEC6093B8EC9B579B3BD2378 /* StateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD108A0EED8BF32AF574E5D6 /* StateView.swift */; };
+		B9B73FC069B6B96AE295F023 /* MessageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCF8A48A5D21935DE93AC95 /* MessageService.swift */; };
 		BC59FDFEAD3F0AF406D9D863 /* CommentsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6CD5D97CB8731C1057B6C9 /* CommentsViewController.swift */; };
 		BF3A240048AB18A05459E525 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88AB8AB5D709B3CA90F950E /* MainTabBarController.swift */; };
 		C6939CF35F82EB456FC2CFE0 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034C56D755BB9B99D6135C33 /* AppRouter.swift */; };
 		C77F284CA647BC7E4709C000 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEEA41994BA84645AE147ED /* HomeViewController.swift */; };
 		D33E6FDD952B9263F3FEC8A0 /* UIKitExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */; };
+		DB8B765EAE45D1B9A6800F3B /* FollowListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C27A0C5DDA28EF31FB7E034F /* FollowListViewController.swift */; };
 		E96211ADE02A55476DC741A5 /* CookieStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01BB6E23B092220DE9423AA /* CookieStore.swift */; };
+		E9AC9BADAE284B88A0E52042 /* ArticleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD7D66B7257CCF0B9E36E1A2 /* ArticleViewController.swift */; };
 		EFCACDEF3A837656C0E3ACD9 /* VideoDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76352D3D1A3841F724D51140 /* VideoDetailViewController.swift */; };
 		F1AA08DADC5C4450A79183F1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A0ECEE3E8CA3159B7B5454 /* AppDelegate.swift */; };
+		F6401F320CD832B7B830CF35 /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFC1BF5F8FE62D8B8452CC9A /* ChatViewController.swift */; };
 		F7187650617EC8DF842C42B7 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E6C0D2D9F2FE78B283F059 /* SearchViewController.swift */; };
 /* End PBXBuildFile section */
 
@@ -62,9 +73,11 @@
 		40ED71BD1018379704568124 /* Pods-DidiDada.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DidiDada.release.xcconfig"; path = "Target Support Files/Pods-DidiDada/Pods-DidiDada.release.xcconfig"; sourceTree = "<group>"; };
 		4C9EE8E874152166B91A93EF /* ThemeManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
 		4CEEA41994BA84645AE147ED /* HomeViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		4FDC17A2AD56934F02E2A566 /* P1VideoListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = P1VideoListViewController.swift; path = P1VideoListViewController.swift; sourceTree = "<group>"; };
 		537600318D7A5AF5C96967BD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		567FBB5002A42107E90C8802 /* SettingsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		5694D66626062A5AA294B530 /* RefreshController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RefreshController.swift; sourceTree = "<group>"; };
+		5BCF8A48A5D21935DE93AC95 /* MessageService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageService.swift; sourceTree = "<group>"; };
 		6CB7C7204C70B60F1D65594F /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		700AB8EAAF10FAA972A73C19 /* LoginService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginService.swift; sourceTree = "<group>"; };
 		702EDD7FC86B9FFEAE28B99A /* BiliClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliClient.swift; sourceTree = "<group>"; };
@@ -72,15 +85,24 @@
 		95451EDCBE60B1A7CA42B793 /* UserViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
 		9A462F5E8B4411DFFAF6E0D2 /* BiliModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliModels.swift; sourceTree = "<group>"; };
 		AD108A0EED8BF32AF574E5D6 /* StateView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StateView.swift; sourceTree = "<group>"; };
+		AD7D66B7257CCF0B9E36E1A2 /* ArticleViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ArticleViewController.swift; sourceTree = "<group>"; };
+		AFC1BF5F8FE62D8B8452CC9A /* ChatViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ChatViewController.swift; sourceTree = "<group>"; };
+		B460AD6B47A8B5933CF28429 /* MessageListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageListViewController.swift; sourceTree = "<group>"; };
 		BBFB95F30B356122F028591F /* BaseViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
+		C27A0C5DDA28EF31FB7E034F /* FollowListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FollowListViewController.swift; path = FollowListViewController.swift; sourceTree = "<group>"; };
+		C35493C4C35E8D3F0C327C3A /* FavoriteFoldersViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FavoriteFoldersViewController.swift; path = FavoriteFoldersViewController.swift; sourceTree = "<group>"; };
 		CA3318EE18979C59A40E19CC /* BiliEndpoint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliEndpoint.swift; sourceTree = "<group>"; };
 		D0948BF1E3AB4A218CF0D8FA /* DidiDada.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DidiDada.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D09D824289586872F57AD429 /* BiliFont.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliFont.swift; sourceTree = "<group>"; };
+		D28C6263E0AD2F7338DA3B0E /* BangumiDetailViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BangumiDetailViewController.swift; sourceTree = "<group>"; };
+		D42ED641E3F888418364599B /* P1Service.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = P1Service.swift; path = P1Service.swift; sourceTree = "<group>"; };
+		D701F21A6C823ACFF3129E8F /* P1Models.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = P1Models.swift; path = P1Models.swift; sourceTree = "<group>"; };
 		E132615A0D23F8DC7A1405A0 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E69C6614EF58A999D2F09559 /* ProfileViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
 		EA96DE9DEBD4D44810D24002 /* BiliColor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliColor.swift; sourceTree = "<group>"; };
 		F01BB6E23B092220DE9423AA /* CookieStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CookieStore.swift; sourceTree = "<group>"; };
 		F28461052071F17FA1433AD3 /* LoginViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		F5CC0761BCC3D27176F27D40 /* AppLog.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppLog.swift; sourceTree = "<group>"; };
 		F683A55160FB847DC657C0CD /* RankingsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RankingsViewController.swift; sourceTree = "<group>"; };
 		F88AB8AB5D709B3CA90F950E /* MainTabBarController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTabBarController.swift; sourceTree = "<group>"; };
 		F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UIKitExtensions.swift; sourceTree = "<group>"; };
@@ -157,6 +179,16 @@
 			path = Core;
 			sourceTree = "<group>";
 		};
+		44FB6DC8B250EBBB2830BC53 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				4FDC17A2AD56934F02E2A566 /* P1VideoListViewController.swift */,
+				C35493C4C35E8D3F0C327C3A /* FavoriteFoldersViewController.swift */,
+			);
+			name = Library;
+			path = Library;
+			sourceTree = "<group>";
+		};
 		45554A70D851C4A49046F351 /* Features */ = {
 			isa = PBXGroup;
 			children = (
@@ -170,6 +202,11 @@
 				86A4D9B4479194A5DEE46863 /* Settings */,
 				B569F378CA7C42890EB226DF /* User */,
 				42409DD52575468926D2F39E /* Video */,
+				44FB6DC8B250EBBB2830BC53 /* Library */,
+				8CE2FC91AA2CEB14FA6AEE07 /* Social */,
+				71F9909A180311CEF706183D /* Bangumi */,
+				E15FAD9AE5D5CBF60F586D22 /* Article */,
+				E0EB320A7612A9C736983C27 /* Message */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -186,6 +223,7 @@
 			isa = PBXGroup;
 			children = (
 				F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */,
+				F5CC0761BCC3D27176F27D40 /* AppLog.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -207,6 +245,15 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		71F9909A180311CEF706183D /* Bangumi */ = {
+			isa = PBXGroup;
+			children = (
+				D28C6263E0AD2F7338DA3B0E /* BangumiDetailViewController.swift */,
+			);
+			name = Bangumi;
+			path = Bangumi;
+			sourceTree = "<group>";
+		};
 		790AC00DB0DFA34D6FBC58F7 /* Network */ = {
 			isa = PBXGroup;
 			children = (
@@ -217,6 +264,9 @@
 				F01BB6E23B092220DE9423AA /* CookieStore.swift */,
 				700AB8EAAF10FAA972A73C19 /* LoginService.swift */,
 				14DCA1E2917CB77BD853CD54 /* WBISigner.swift */,
+				D701F21A6C823ACFF3129E8F /* P1Models.swift */,
+				D42ED641E3F888418364599B /* P1Service.swift */,
+				5BCF8A48A5D21935DE93AC95 /* MessageService.swift */,
 			);
 			path = Network;
 			sourceTree = "<group>";
@@ -227,6 +277,15 @@
 				567FBB5002A42107E90C8802 /* SettingsViewController.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		8CE2FC91AA2CEB14FA6AEE07 /* Social */ = {
+			isa = PBXGroup;
+			children = (
+				C27A0C5DDA28EF31FB7E034F /* FollowListViewController.swift */,
+			);
+			name = Social;
+			path = Social;
 			sourceTree = "<group>";
 		};
 		9782F2AAFAB3F6712485B762 = {
@@ -310,6 +369,25 @@
 				27290D80D06A97AE48E9AC71 /* Foundation.framework */,
 			);
 			name = iOS;
+			sourceTree = "<group>";
+		};
+		E0EB320A7612A9C736983C27 /* Message */ = {
+			isa = PBXGroup;
+			children = (
+				B460AD6B47A8B5933CF28429 /* MessageListViewController.swift */,
+				AFC1BF5F8FE62D8B8452CC9A /* ChatViewController.swift */,
+			);
+			name = Message;
+			path = Message;
+			sourceTree = "<group>";
+		};
+		E15FAD9AE5D5CBF60F586D22 /* Article */ = {
+			isa = PBXGroup;
+			children = (
+				AD7D66B7257CCF0B9E36E1A2 /* ArticleViewController.swift */,
+			);
+			name = Article;
+			path = Article;
 			sourceTree = "<group>";
 		};
 		EA7950422947CBEF506638FC /* Auth */ = {
@@ -500,6 +578,17 @@
 				24FB447D3D435C05344419BF /* SettingsViewController.swift in Sources */,
 				76FE89DD73B382C4F29E9A89 /* UserViewController.swift in Sources */,
 				EFCACDEF3A837656C0E3ACD9 /* VideoDetailViewController.swift in Sources */,
+				34F831EC008146D13EF6DDD1 /* P1Models.swift in Sources */,
+				6D5E5AA28BA8995503D4A7BC /* P1Service.swift in Sources */,
+				059FEE29E7E25983847BBA1F /* P1VideoListViewController.swift in Sources */,
+				3E3C8038053F3D5F00AC1B6F /* FavoriteFoldersViewController.swift in Sources */,
+				DB8B765EAE45D1B9A6800F3B /* FollowListViewController.swift in Sources */,
+				664872035DA84024C97F5EDA /* AppLog.swift in Sources */,
+				76888A2EB0AA59ABA4DA29AC /* BangumiDetailViewController.swift in Sources */,
+				E9AC9BADAE284B88A0E52042 /* ArticleViewController.swift in Sources */,
+				B9B73FC069B6B96AE295F023 /* MessageService.swift in Sources */,
+				392ACCBE04FE3CCB0DB505BD /* MessageListViewController.swift in Sources */,
+				F6401F320CD832B7B830CF35 /* ChatViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
