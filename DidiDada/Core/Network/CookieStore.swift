@@ -53,7 +53,7 @@ final class CookieStore {
     private(set) var buvid3: String = ""
     private(set) var buvid4: String = ""
     private(set) var biliTicket: String = ""
-    private(set) var buvidFp: String = "e651c1a382430ea93631e09474e0b395"
+    private(set) var buvidFp: String = ""
 
     init() {
         sessdata = KeychainStore.get("SESSDATA") ?? ""
@@ -63,6 +63,23 @@ final class CookieStore {
         buvid3 = KeychainStore.get("buvid3") ?? ""
         buvid4 = KeychainStore.get("buvid4") ?? ""
         biliTicket = KeychainStore.get("bili_ticket") ?? ""
+        buvidFp = Self.loadOrCreateBuvidFp()
+    }
+
+    /// `buvid_fp` 是 B 站风控使用的设备指纹，形如 32 位十六进制字符串。
+    /// 同一设备需要保持稳定、不同设备之间必须互不相同，因此首次启动随机生成并持久化；
+    /// 不能写死一个固定值，否则所有用户共用同一指纹，反而更容易被风控命中。
+    private static func loadOrCreateBuvidFp() -> String {
+        if let stored = KeychainStore.get("buvid_fp"),
+           stored.count == 32,
+           stored.allSatisfy({ $0.isHexDigit }) {
+            return stored.lowercased()
+        }
+        let fingerprint = (0..<16)
+            .map { _ in String(format: "%02x", UInt8.random(in: UInt8.min...UInt8.max)) }
+            .joined()
+        KeychainStore.set(fingerprint, for: "buvid_fp")
+        return fingerprint
     }
 
     var isLoggedIn: Bool { !sessdata.isEmpty }
