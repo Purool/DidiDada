@@ -11,6 +11,7 @@ final class HomeViewController: BaseViewController {
     private let stateView = StateView()
     private let refreshController = RefreshController()
     private var dataSource: UICollectionViewDiffableDataSource<Int, VideoItem>!
+    private var profileBarButton: UIBarButtonItem?
     private var collectionView: UICollectionView!
     private var items: [VideoItem] = []
 
@@ -123,34 +124,48 @@ final class HomeViewController: BaseViewController {
     }
 
     private func setupAvatarButton() {
-        guard AppContext.shared.cookieStore.isLoggedIn else {
-            navigationItem.rightBarButtonItem = UIBarButtonItem(
-                image: UIImage(systemName: "person.crop.circle"),
-                style: .plain,
-                target: self,
-                action: #selector(openProfile)
-            )
-            return
-        }
-        let imageView = UIImageView(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
-        imageView.contentMode = .scaleAspectFill
-        imageView.clipsToBounds = true
-        imageView.layer.cornerRadius = 16
-        imageView.backgroundColor = BiliColor.skeleton
-        imageView.isUserInteractionEnabled = true
-        imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.widthAnchor.constraint(equalToConstant: 32).isActive = true
-        imageView.heightAnchor.constraint(equalToConstant: 32).isActive = true
-        imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(openProfile)))
-        navigationItem.rightBarButtonItem = UIBarButtonItem(customView: imageView)
+        let button = UIBarButtonItem(
+            image: UIImage(systemName: "person.crop.circle"),
+            style: .plain,
+            target: self,
+            action: #selector(openProfile)
+        )
+        profileBarButton = button
+        navigationItem.rightBarButtonItem = button
+
+        guard AppContext.shared.cookieStore.isLoggedIn else { return }
 
         let navRequest: Single<NavDataDTO> = AppContext.shared.client.request(.nav)
         navRequest
             .observe(on: MainScheduler.instance)
-            .subscribe(onSuccess: { data in
-                imageView.setBiliImage(url: VideoMapper.url(from: data.face))
+            .subscribe(onSuccess: { [weak self] data in
+                guard let self, let url = VideoMapper.url(from: data.face) else { return }
+                let options: KingfisherOptionsInfo = [
+                    .requestModifier(AnyModifier { request in
+                        var request = request
+                        request.setValue("https://www.bilibili.com/", forHTTPHeaderField: "Referer")
+                        request.setValue("Mozilla/5.0 (iPhone; CPU iPhone OS 14_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.0 Mobile/15E148 Safari/604.1", forHTTPHeaderField: "User-Agent")
+                        return request
+                    })
+                ]
+                KingfisherManager.shared.retrieveImage(with: url, options: options) { [weak self] result in
+                    guard let self, case .success(let value) = result else { return }
+                    let avatar = self.roundedAvatar(value.image, size: CGSize(width: 28, height: 28))
+                    self.profileBarButton?.image = avatar.withRenderingMode(.alwaysOriginal)
+                }
             })
             .disposed(by: disposeBag)
+    }
+
+    private func roundedAvatar(_ image: UIImage, size: CGSize) -> UIImage {
+        let renderer = UIGraphicsImageRenderer(size: size)
+        return renderer.image { _ in
+            UIBezierPath(ovalIn: CGRect(origin: .zero, size: size)).addClip()
+            let scale = max(size.width / image.size.width, size.height / image.size.height)
+            let drawSize = CGSize(width: image.size.width * scale, height: image.size.height * scale)
+            let origin = CGPoint(x: (size.width - drawSize.width) / 2, y: (size.height - drawSize.height) / 2)
+            image.draw(in: CGRect(origin: origin, size: drawSize))
+        }
     }
 
     @objc private func openProfile() {
