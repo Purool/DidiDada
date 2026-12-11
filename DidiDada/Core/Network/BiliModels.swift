@@ -153,6 +153,8 @@ struct VideoDetail: Hashable {
     let pubdate: Int
     let duration: Int
     let pages: [VideoPage]
+    var seasonTitle: String = ""
+    var seasonVideos: [VideoItem] = []
 
     var firstCID: Int64? { pages.first?.cid }
     var firstPage: VideoPage? { pages.first }
@@ -289,6 +291,39 @@ struct VideoDetailDataDTO: Decodable {
     let owner: OwnerDTO?
     let stat: StatDTO?
     let pages: [PageDTO]?
+    let ugcSeason: UGCSeasonDTO?
+
+    enum CodingKeys: String, CodingKey {
+        case bvid, title, pic, desc, pubdate, duration, owner, stat, pages
+        case ugcSeason = "ugc_season"
+    }
+}
+
+struct UGCSeasonDTO: Decodable {
+    let id: FlexibleInt?
+    let title: String?
+    let sections: [UGCSeasonSectionDTO]?
+}
+
+struct UGCSeasonSectionDTO: Decodable {
+    let title: String?
+    let episodes: [UGCSeasonEpisodeDTO]?
+}
+
+struct UGCSeasonEpisodeDTO: Decodable {
+    let aid: FlexibleInt?
+    let bvid: String?
+    let cid: FlexibleInt?
+    let title: String?
+    let arc: UGCSeasonArcDTO?
+}
+
+struct UGCSeasonArcDTO: Decodable {
+    let bvid: String?
+    let title: String?
+    let pic: String?
+    let duration: FlexibleInt?
+    let stat: StatDTO?
 }
 
 struct PageDTO: Decodable {

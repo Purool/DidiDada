@@ -212,6 +212,26 @@ final class BiliClient {
             }
     }
 
+    func getData(url: String, referer: String) -> Single<Data> {
+        var headers = defaultHeaders(referer: referer)
+        if !cookieStore.cookieHeader.isEmpty {
+            headers.add(name: "Cookie", value: cookieStore.cookieHeader)
+        }
+        let started = CFAbsoluteTimeGetCurrent()
+        AppLog.debug("➡️ GET \(url)")
+        return session.rx.responseData(.get, url, headers: headers)
+            .asSingle()
+            .map { response, data -> Data in
+                AppLog.debug("✅ GET \(url) HTTP \(response.statusCode) \(Int((CFAbsoluteTimeGetCurrent() - started) * 1000))ms")
+                guard response.statusCode < 400 else { throw BiliError.http(response.statusCode) }
+                return data
+            }
+            .catch { error in
+                if let biliError = error as? BiliError { return Single.error(biliError) }
+                return Single.error(BiliError.network(error))
+            }
+    }
+
     func ensureBuvid() {
         guard cookieStore.buvid3.isEmpty else { return }
         let headers = defaultHeaders(referer: "https://www.bilibili.com/")

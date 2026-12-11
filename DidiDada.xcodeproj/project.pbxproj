@@ -44,6 +44,7 @@
 		B9B73FC069B6B96AE295F023 /* MessageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCF8A48A5D21935DE93AC95 /* MessageService.swift */; };
 		BC59FDFEAD3F0AF406D9D863 /* CommentsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6CD5D97CB8731C1057B6C9 /* CommentsViewController.swift */; };
 		BF3A240048AB18A05459E525 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88AB8AB5D709B3CA90F950E /* MainTabBarController.swift */; };
+		C3AAA394E8B30EABBC7C2FCE /* DanmakuService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 765FD3DFF87A30C9F048FAD6 /* DanmakuService.swift */; };
 		C6939CF35F82EB456FC2CFE0 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034C56D755BB9B99D6135C33 /* AppRouter.swift */; };
 		C77F284CA647BC7E4709C000 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEEA41994BA84645AE147ED /* HomeViewController.swift */; };
 		D33E6FDD952B9263F3FEC8A0 /* UIKitExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */; };
@@ -52,6 +53,7 @@
 		E9AC9BADAE284B88A0E52042 /* ArticleViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD7D66B7257CCF0B9E36E1A2 /* ArticleViewController.swift */; };
 		EFCACDEF3A837656C0E3ACD9 /* VideoDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76352D3D1A3841F724D51140 /* VideoDetailViewController.swift */; };
 		F1AA08DADC5C4450A79183F1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A0ECEE3E8CA3159B7B5454 /* AppDelegate.swift */; };
+		F63F0437C5437F6A08D31C87 /* DanmakuOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55535E6A0B1618A9654971B3 /* DanmakuOverlayView.swift */; };
 		F6401F320CD832B7B830CF35 /* ChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFC1BF5F8FE62D8B8452CC9A /* ChatViewController.swift */; };
 		F7187650617EC8DF842C42B7 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E6C0D2D9F2FE78B283F059 /* SearchViewController.swift */; };
 /* End PBXBuildFile section */
@@ -75,6 +77,7 @@
 		4CEEA41994BA84645AE147ED /* HomeViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
 		4FDC17A2AD56934F02E2A566 /* P1VideoListViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = P1VideoListViewController.swift; path = P1VideoListViewController.swift; sourceTree = "<group>"; };
 		537600318D7A5AF5C96967BD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		55535E6A0B1618A9654971B3 /* DanmakuOverlayView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DanmakuOverlayView.swift; sourceTree = "<group>"; };
 		567FBB5002A42107E90C8802 /* SettingsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
 		5694D66626062A5AA294B530 /* RefreshController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RefreshController.swift; sourceTree = "<group>"; };
 		5BCF8A48A5D21935DE93AC95 /* MessageService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageService.swift; sourceTree = "<group>"; };
@@ -82,6 +85,7 @@
 		700AB8EAAF10FAA972A73C19 /* LoginService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginService.swift; sourceTree = "<group>"; };
 		702EDD7FC86B9FFEAE28B99A /* BiliClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliClient.swift; sourceTree = "<group>"; };
 		76352D3D1A3841F724D51140 /* VideoDetailViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoDetailViewController.swift; sourceTree = "<group>"; };
+		765FD3DFF87A30C9F048FAD6 /* DanmakuService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DanmakuService.swift; sourceTree = "<group>"; };
 		95451EDCBE60B1A7CA42B793 /* UserViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
 		9A462F5E8B4411DFFAF6E0D2 /* BiliModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliModels.swift; sourceTree = "<group>"; };
 		AD108A0EED8BF32AF574E5D6 /* StateView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StateView.swift; sourceTree = "<group>"; };
@@ -175,6 +179,7 @@
 				B041AB458DF54AD2BF3910B6 /* Theme */,
 				0B7DDDD8037DBA7886FDF273 /* UI */,
 				4E5A582A22389C06FE88754C /* Utils */,
+				7E18CA7F4FDD5B7A073588B3 /* Video */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -269,6 +274,16 @@
 				5BCF8A48A5D21935DE93AC95 /* MessageService.swift */,
 			);
 			path = Network;
+			sourceTree = "<group>";
+		};
+		7E18CA7F4FDD5B7A073588B3 /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				765FD3DFF87A30C9F048FAD6 /* DanmakuService.swift */,
+				55535E6A0B1618A9654971B3 /* DanmakuOverlayView.swift */,
+			);
+			name = Video;
+			path = Video;
 			sourceTree = "<group>";
 		};
 		86A4D9B4479194A5DEE46863 /* Settings */ = {
@@ -589,6 +604,8 @@
 				B9B73FC069B6B96AE295F023 /* MessageService.swift in Sources */,
 				392ACCBE04FE3CCB0DB505BD /* MessageListViewController.swift in Sources */,
 				F6401F320CD832B7B830CF35 /* ChatViewController.swift in Sources */,
+				C3AAA394E8B30EABBC7C2FCE /* DanmakuService.swift in Sources */,
+				F63F0437C5437F6A08D31C87 /* DanmakuOverlayView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
