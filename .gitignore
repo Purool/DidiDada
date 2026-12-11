@@ -1,0 +1,8 @@
+Pods/
+.cocoapods/
+DerivedData/
+logs/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+.DS_Store

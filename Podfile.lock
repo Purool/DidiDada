@@ -1,0 +1,118 @@
+PODS:
+  - Alamofire (5.11.1)
+  - KafkaRefresh (1.7.0):
+    - KafkaRefresh/Category (= 1.7.0)
+    - KafkaRefresh/Configuration (= 1.7.0)
+    - KafkaRefresh/Core (= 1.7.0)
+    - KafkaRefresh/Default (= 1.7.0)
+    - KafkaRefresh/Style (= 1.7.0)
+    - KafkaRefresh/UIKit (= 1.7.0)
+  - KafkaRefresh/Category (1.7.0)
+  - KafkaRefresh/Configuration (1.7.0):
+    - KafkaRefresh/UIKit/FootKit
+    - KafkaRefresh/UIKit/HeadKit
+  - KafkaRefresh/Core (1.7.0):
+    - KafkaRefresh/Category
+  - KafkaRefresh/Default (1.7.0):
+    - KafkaRefresh/Style
+  - KafkaRefresh/Style (1.7.0)
+  - KafkaRefresh/UIKit (1.7.0):
+    - KafkaRefresh/UIKit/FootKit (= 1.7.0)
+    - KafkaRefresh/UIKit/HeadKit (= 1.7.0)
+    - KafkaRefresh/UIKit/LayerKit (= 1.7.0)
+  - KafkaRefresh/UIKit/FootKit (1.7.0):
+    - KafkaRefresh/Category
+    - KafkaRefresh/Core
+    - KafkaRefresh/Default
+    - KafkaRefresh/Style
+    - KafkaRefresh/UIKit/LayerKit
+  - KafkaRefresh/UIKit/HeadKit (1.7.0):
+    - KafkaRefresh/Category
+    - KafkaRefresh/Core
+    - KafkaRefresh/Default
+    - KafkaRefresh/Style
+    - KafkaRefresh/UIKit/LayerKit
+  - KafkaRefresh/UIKit/LayerKit (1.7.0):
+    - KafkaRefresh/Category
+    - KafkaRefresh/Default
+  - Kingfisher (8.12.0)
+  - RxAlamofire (6.1.1):
+    - RxAlamofire/Core (= 6.1.1)
+  - RxAlamofire/Core (6.1.1):
+    - Alamofire (~> 5.4)
+    - RxSwift (~> 6.0)
+  - RxCocoa (6.9.0):
+    - RxRelay (= 6.9.0)
+    - RxSwift (= 6.9.0)
+  - RxRelay (6.9.0):
+    - RxSwift (= 6.9.0)
+  - RxSwift (6.9.0)
+  - SnapKit (5.7.1)
+  - SwifterSwift (7.0.0):
+    - SwifterSwift/AppKit (= 7.0.0)
+    - SwifterSwift/CoreAnimation (= 7.0.0)
+    - SwifterSwift/CoreGraphics (= 7.0.0)
+    - SwifterSwift/CoreLocation (= 7.0.0)
+    - SwifterSwift/CryptoKit (= 7.0.0)
+    - SwifterSwift/Dispatch (= 7.0.0)
+    - SwifterSwift/Foundation (= 7.0.0)
+    - SwifterSwift/HealthKit (= 7.0.0)
+    - SwifterSwift/MapKit (= 7.0.0)
+    - SwifterSwift/SceneKit (= 7.0.0)
+    - SwifterSwift/SpriteKit (= 7.0.0)
+    - SwifterSwift/StoreKit (= 7.0.0)
+    - SwifterSwift/SwiftStdlib (= 7.0.0)
+    - SwifterSwift/UIKit (= 7.0.0)
+    - SwifterSwift/WebKit (= 7.0.0)
+  - SwifterSwift/AppKit (7.0.0)
+  - SwifterSwift/CoreAnimation (7.0.0)
+  - SwifterSwift/CoreGraphics (7.0.0)
+  - SwifterSwift/CoreLocation (7.0.0)
+  - SwifterSwift/CryptoKit (7.0.0)
+  - SwifterSwift/Dispatch (7.0.0)
+  - SwifterSwift/Foundation (7.0.0)
+  - SwifterSwift/HealthKit (7.0.0)
+  - SwifterSwift/MapKit (7.0.0)
+  - SwifterSwift/SceneKit (7.0.0)
+  - SwifterSwift/SpriteKit (7.0.0)
+  - SwifterSwift/StoreKit (7.0.0)
+  - SwifterSwift/SwiftStdlib (7.0.0)
+  - SwifterSwift/UIKit (7.0.0)
+  - SwifterSwift/WebKit (7.0.0)
+
+DEPENDENCIES:
+  - Alamofire (= 5.11.1)
+  - KafkaRefresh (= 1.7.0)
+  - Kingfisher (= 8.12.0)
+  - RxAlamofire (= 6.1.1)
+  - RxCocoa (= 6.9.0)
+  - RxSwift (= 6.9.0)
+  - SnapKit (= 5.7.1)
+  - SwifterSwift (= 7.0.0)
+
+SPEC REPOS:
+  trunk:
+    - Alamofire
+    - KafkaRefresh
+    - Kingfisher
+    - RxAlamofire
+    - RxCocoa
+    - RxRelay
+    - RxSwift
+    - SnapKit
+    - SwifterSwift
+
+SPEC CHECKSUMS:
+  Alamofire: eec6cd8f73b242b59e34153a606a909eb9864b14
+  KafkaRefresh: ee64c70eb7c9426a99e68ffdae59dba9bd0b5d51
+  Kingfisher: 64e06c7d1a9851ecff9d1b14f92ad01141263dae
+  RxAlamofire: beb75a1c452d0de225651db4903f5d29d034a620
+  RxCocoa: ac16414696ae706516be3e1ab00fcce5bdc9be8a
+  RxRelay: 6b0c930e5cef57d5fe2032571e5e65b78e3cbdb1
+  RxSwift: 31649ace6aceeb422e16ff71c60804f9c3281ed9
+  SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
+  SwifterSwift: e9caf990fc72e835432280755d1f4c43f2a483d5
+
+PODFILE CHECKSUM: 7fcf5431283f19327ea54cd8811a117b407e5f9f
+
+COCOAPODS: 1.17.0

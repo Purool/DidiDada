@@ -1,0 +1,709 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03D35951BB7D884459A1A114 /* LoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 700AB8EAAF10FAA972A73C19 /* LoginService.swift */; };
+		0D64E4F3755D67B1890B1C24 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E132615A0D23F8DC7A1405A0 /* Assets.xcassets */; };
+		0DF89D3B5925A13D93392C86 /* BaseViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFB95F30B356122F028591F /* BaseViewController.swift */; };
+		1BD17B997F0F5E1A88732627 /* BiliClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 702EDD7FC86B9FFEAE28B99A /* BiliClient.swift */; };
+		24FB447D3D435C05344419BF /* SettingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 567FBB5002A42107E90C8802 /* SettingsViewController.swift */; };
+		28C8F0B1599D7932E7584BAC /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C9EE8E874152166B91A93EF /* ThemeManager.swift */; };
+		2C53EAEBC0F287D0C1A9DD08 /* BiliError.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCE9A815FB22918926AE788E /* BiliError.swift */; };
+		30E0AD98ECF9F48425B9EAF9 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CB7C7204C70B60F1D65594F /* SceneDelegate.swift */; };
+		33F31B37E7BD93B6E4A558FB /* AppContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E885F159A7047A7490AC68D /* AppContext.swift */; };
+		35AB63655F3FCF44E156DDE8 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5154FE79EF3877110F0C5C /* SearchViewModel.swift */; };
+		35CD115B3778D135FD8A41CF /* Pods_DidiDada.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 23E7C80DDCA321DFBC324649 /* Pods_DidiDada.framework */; };
+		43ECD688AAF2D20F4B67629E /* DynamicViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E5738338D3039654B8CFC89 /* DynamicViewController.swift */; };
+		49CEAE94DE244A6DEABDFCC4 /* WBISigner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DCA1E2917CB77BD853CD54 /* WBISigner.swift */; };
+		4A24A7BF65827C7B30CCDA0A /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F28461052071F17FA1433AD3 /* LoginViewController.swift */; };
+		589CD361A5C46F1342A2D085 /* BiliModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A462F5E8B4411DFFAF6E0D2 /* BiliModels.swift */; };
+		59612B38EF55E084C12C24BF /* BiliEndpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA3318EE18979C59A40E19CC /* BiliEndpoint.swift */; };
+		76FE89DD73B382C4F29E9A89 /* UserViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95451EDCBE60B1A7CA42B793 /* UserViewController.swift */; };
+		7F078F347AE717C37FB1AB97 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD253EB613538EB183AB06CF /* HomeViewModel.swift */; };
+		8509BBEC09F546A428943916 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 27290D80D06A97AE48E9AC71 /* Foundation.framework */; };
+		85596BF33160678DB435397E /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = E69C6614EF58A999D2F09559 /* ProfileViewController.swift */; };
+		879252179908484E3FDE9A47 /* BiliFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = D09D824289586872F57AD429 /* BiliFont.swift */; };
+		8AB86CAE2872B8D4508D193B /* RefreshController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5694D66626062A5AA294B530 /* RefreshController.swift */; };
+		9113ACC508A89E0E722B9F77 /* VideoCardCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CDF5B6529FB8786DF05F13F /* VideoCardCell.swift */; };
+		9F4351F581E07D5D970A4A22 /* RankingsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F683A55160FB847DC657C0CD /* RankingsViewController.swift */; };
+		A5AB8C867814F3F675EF6E0A /* BiliColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA96DE9DEBD4D44810D24002 /* BiliColor.swift */; };
+		A68C6140A16E045B63A7F469 /* DynamicCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B7305706F1B0143627758DD /* DynamicCell.swift */; };
+		AEC6093B8EC9B579B3BD2378 /* StateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD108A0EED8BF32AF574E5D6 /* StateView.swift */; };
+		BC59FDFEAD3F0AF406D9D863 /* CommentsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B6CD5D97CB8731C1057B6C9 /* CommentsViewController.swift */; };
+		BF3A240048AB18A05459E525 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = F88AB8AB5D709B3CA90F950E /* MainTabBarController.swift */; };
+		C6939CF35F82EB456FC2CFE0 /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 034C56D755BB9B99D6135C33 /* AppRouter.swift */; };
+		C77F284CA647BC7E4709C000 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CEEA41994BA84645AE147ED /* HomeViewController.swift */; };
+		D33E6FDD952B9263F3FEC8A0 /* UIKitExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */; };
+		E96211ADE02A55476DC741A5 /* CookieStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F01BB6E23B092220DE9423AA /* CookieStore.swift */; };
+		EFCACDEF3A837656C0E3ACD9 /* VideoDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76352D3D1A3841F724D51140 /* VideoDetailViewController.swift */; };
+		F1AA08DADC5C4450A79183F1 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A0ECEE3E8CA3159B7B5454 /* AppDelegate.swift */; };
+		F7187650617EC8DF842C42B7 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09E6C0D2D9F2FE78B283F059 /* SearchViewController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		034C56D755BB9B99D6135C33 /* AppRouter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		09E6C0D2D9F2FE78B283F059 /* SearchViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchViewController.swift; sourceTree = "<group>"; };
+		0B6CD5D97CB8731C1057B6C9 /* CommentsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CommentsViewController.swift; sourceTree = "<group>"; };
+		0E5738338D3039654B8CFC89 /* DynamicViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DynamicViewController.swift; sourceTree = "<group>"; };
+		14DCA1E2917CB77BD853CD54 /* WBISigner.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WBISigner.swift; sourceTree = "<group>"; };
+		1B7305706F1B0143627758DD /* DynamicCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DynamicCell.swift; sourceTree = "<group>"; };
+		1CDF5B6529FB8786DF05F13F /* VideoCardCell.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoCardCell.swift; sourceTree = "<group>"; };
+		23E7C80DDCA321DFBC324649 /* Pods_DidiDada.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DidiDada.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		24A0ECEE3E8CA3159B7B5454 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		27290D80D06A97AE48E9AC71 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		2E885F159A7047A7490AC68D /* AppContext.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppContext.swift; sourceTree = "<group>"; };
+		3B6EE0F2D428E1AE0739106B /* Pods-DidiDada.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DidiDada.debug.xcconfig"; path = "Target Support Files/Pods-DidiDada/Pods-DidiDada.debug.xcconfig"; sourceTree = "<group>"; };
+		3F5154FE79EF3877110F0C5C /* SearchViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		40ED71BD1018379704568124 /* Pods-DidiDada.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DidiDada.release.xcconfig"; path = "Target Support Files/Pods-DidiDada/Pods-DidiDada.release.xcconfig"; sourceTree = "<group>"; };
+		4C9EE8E874152166B91A93EF /* ThemeManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ThemeManager.swift; sourceTree = "<group>"; };
+		4CEEA41994BA84645AE147ED /* HomeViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		537600318D7A5AF5C96967BD /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		567FBB5002A42107E90C8802 /* SettingsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsViewController.swift; sourceTree = "<group>"; };
+		5694D66626062A5AA294B530 /* RefreshController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RefreshController.swift; sourceTree = "<group>"; };
+		6CB7C7204C70B60F1D65594F /* SceneDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		700AB8EAAF10FAA972A73C19 /* LoginService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginService.swift; sourceTree = "<group>"; };
+		702EDD7FC86B9FFEAE28B99A /* BiliClient.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliClient.swift; sourceTree = "<group>"; };
+		76352D3D1A3841F724D51140 /* VideoDetailViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = VideoDetailViewController.swift; sourceTree = "<group>"; };
+		95451EDCBE60B1A7CA42B793 /* UserViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UserViewController.swift; sourceTree = "<group>"; };
+		9A462F5E8B4411DFFAF6E0D2 /* BiliModels.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliModels.swift; sourceTree = "<group>"; };
+		AD108A0EED8BF32AF574E5D6 /* StateView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StateView.swift; sourceTree = "<group>"; };
+		BBFB95F30B356122F028591F /* BaseViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BaseViewController.swift; sourceTree = "<group>"; };
+		CA3318EE18979C59A40E19CC /* BiliEndpoint.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliEndpoint.swift; sourceTree = "<group>"; };
+		D0948BF1E3AB4A218CF0D8FA /* DidiDada.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DidiDada.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D09D824289586872F57AD429 /* BiliFont.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliFont.swift; sourceTree = "<group>"; };
+		E132615A0D23F8DC7A1405A0 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E69C6614EF58A999D2F09559 /* ProfileViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		EA96DE9DEBD4D44810D24002 /* BiliColor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliColor.swift; sourceTree = "<group>"; };
+		F01BB6E23B092220DE9423AA /* CookieStore.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CookieStore.swift; sourceTree = "<group>"; };
+		F28461052071F17FA1433AD3 /* LoginViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		F683A55160FB847DC657C0CD /* RankingsViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RankingsViewController.swift; sourceTree = "<group>"; };
+		F88AB8AB5D709B3CA90F950E /* MainTabBarController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTabBarController.swift; sourceTree = "<group>"; };
+		F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UIKitExtensions.swift; sourceTree = "<group>"; };
+		FCE9A815FB22918926AE788E /* BiliError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BiliError.swift; sourceTree = "<group>"; };
+		FD253EB613538EB183AB06CF /* HomeViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		742DF2E7242D53B40B4C99CC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8509BBEC09F546A428943916 /* Foundation.framework in Frameworks */,
+				35CD115B3778D135FD8A41CF /* Pods_DidiDada.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0B7DDDD8037DBA7886FDF273 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				BBFB95F30B356122F028591F /* BaseViewController.swift */,
+				5694D66626062A5AA294B530 /* RefreshController.swift */,
+				AD108A0EED8BF32AF574E5D6 /* StateView.swift */,
+				1CDF5B6529FB8786DF05F13F /* VideoCardCell.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		0B7E61A936A2013F87D3EFE3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D0948BF1E3AB4A218CF0D8FA /* DidiDada.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		29F0ADB42DA866D3455F85D7 /* Comments */ = {
+			isa = PBXGroup;
+			children = (
+				0B6CD5D97CB8731C1057B6C9 /* CommentsViewController.swift */,
+			);
+			path = Comments;
+			sourceTree = "<group>";
+		};
+		373F5BFF0DEDA7DE92D9F25A /* Search */ = {
+			isa = PBXGroup;
+			children = (
+				09E6C0D2D9F2FE78B283F059 /* SearchViewController.swift */,
+				3F5154FE79EF3877110F0C5C /* SearchViewModel.swift */,
+			);
+			path = Search;
+			sourceTree = "<group>";
+		};
+		42409DD52575468926D2F39E /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				76352D3D1A3841F724D51140 /* VideoDetailViewController.swift */,
+			);
+			path = Video;
+			sourceTree = "<group>";
+		};
+		43C7DAB31F89D6851E34504A /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				EA7950422947CBEF506638FC /* Auth */,
+				790AC00DB0DFA34D6FBC58F7 /* Network */,
+				B041AB458DF54AD2BF3910B6 /* Theme */,
+				0B7DDDD8037DBA7886FDF273 /* UI */,
+				4E5A582A22389C06FE88754C /* Utils */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		45554A70D851C4A49046F351 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				29F0ADB42DA866D3455F85D7 /* Comments */,
+				BD9C34F203A9DFCC36F929FB /* Dynamic */,
+				FF2517A97805FBDB1DDE055A /* Home */,
+				4D68342B0607A35F5E871EA4 /* Login */,
+				BB04A0F9E8F036B778A96FDB /* Profile */,
+				6070F576FB8109A4D5D4C396 /* Rankings */,
+				373F5BFF0DEDA7DE92D9F25A /* Search */,
+				86A4D9B4479194A5DEE46863 /* Settings */,
+				B569F378CA7C42890EB226DF /* User */,
+				42409DD52575468926D2F39E /* Video */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		4D68342B0607A35F5E871EA4 /* Login */ = {
+			isa = PBXGroup;
+			children = (
+				F28461052071F17FA1433AD3 /* LoginViewController.swift */,
+			);
+			path = Login;
+			sourceTree = "<group>";
+		};
+		4E5A582A22389C06FE88754C /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				F9B9E1DDDA12651F8D7352E9 /* UIKitExtensions.swift */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		6070F576FB8109A4D5D4C396 /* Rankings */ = {
+			isa = PBXGroup;
+			children = (
+				F683A55160FB847DC657C0CD /* RankingsViewController.swift */,
+			);
+			path = Rankings;
+			sourceTree = "<group>";
+		};
+		6B56E442A0076ABE521D3048 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				40ED71BD1018379704568124 /* Pods-DidiDada.release.xcconfig */,
+				3B6EE0F2D428E1AE0739106B /* Pods-DidiDada.debug.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		790AC00DB0DFA34D6FBC58F7 /* Network */ = {
+			isa = PBXGroup;
+			children = (
+				702EDD7FC86B9FFEAE28B99A /* BiliClient.swift */,
+				CA3318EE18979C59A40E19CC /* BiliEndpoint.swift */,
+				FCE9A815FB22918926AE788E /* BiliError.swift */,
+				9A462F5E8B4411DFFAF6E0D2 /* BiliModels.swift */,
+				F01BB6E23B092220DE9423AA /* CookieStore.swift */,
+				700AB8EAAF10FAA972A73C19 /* LoginService.swift */,
+				14DCA1E2917CB77BD853CD54 /* WBISigner.swift */,
+			);
+			path = Network;
+			sourceTree = "<group>";
+		};
+		86A4D9B4479194A5DEE46863 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				567FBB5002A42107E90C8802 /* SettingsViewController.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		9782F2AAFAB3F6712485B762 = {
+			isa = PBXGroup;
+			children = (
+				0B7E61A936A2013F87D3EFE3 /* Products */,
+				9E4B77D951CBCE5B215A2771 /* Frameworks */,
+				FE9CA0E4701C0CBE0E69D504 /* DidiDada */,
+				6B56E442A0076ABE521D3048 /* Pods */,
+			);
+			sourceTree = "<group>";
+		};
+		9E4B77D951CBCE5B215A2771 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				BF7C1A7BD298D0FFD2230436 /* iOS */,
+				23E7C80DDCA321DFBC324649 /* Pods_DidiDada.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A8220C4C0BEA67F431E87E4C /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E132615A0D23F8DC7A1405A0 /* Assets.xcassets */,
+				537600318D7A5AF5C96967BD /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B041AB458DF54AD2BF3910B6 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				EA96DE9DEBD4D44810D24002 /* BiliColor.swift */,
+				D09D824289586872F57AD429 /* BiliFont.swift */,
+				4C9EE8E874152166B91A93EF /* ThemeManager.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		B569F378CA7C42890EB226DF /* User */ = {
+			isa = PBXGroup;
+			children = (
+				95451EDCBE60B1A7CA42B793 /* UserViewController.swift */,
+			);
+			path = User;
+			sourceTree = "<group>";
+		};
+		BB04A0F9E8F036B778A96FDB /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				E69C6614EF58A999D2F09559 /* ProfileViewController.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		BD9C34F203A9DFCC36F929FB /* Dynamic */ = {
+			isa = PBXGroup;
+			children = (
+				1B7305706F1B0143627758DD /* DynamicCell.swift */,
+				0E5738338D3039654B8CFC89 /* DynamicViewController.swift */,
+			);
+			path = Dynamic;
+			sourceTree = "<group>";
+		};
+		BE108CBA1089B019334BBE07 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				2E885F159A7047A7490AC68D /* AppContext.swift */,
+				24A0ECEE3E8CA3159B7B5454 /* AppDelegate.swift */,
+				034C56D755BB9B99D6135C33 /* AppRouter.swift */,
+				F88AB8AB5D709B3CA90F950E /* MainTabBarController.swift */,
+				6CB7C7204C70B60F1D65594F /* SceneDelegate.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		BF7C1A7BD298D0FFD2230436 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				27290D80D06A97AE48E9AC71 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		EA7950422947CBEF506638FC /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		FE9CA0E4701C0CBE0E69D504 /* DidiDada */ = {
+			isa = PBXGroup;
+			children = (
+				BE108CBA1089B019334BBE07 /* App */,
+				43C7DAB31F89D6851E34504A /* Core */,
+				45554A70D851C4A49046F351 /* Features */,
+				A8220C4C0BEA67F431E87E4C /* Resources */,
+			);
+			path = DidiDada;
+			sourceTree = "<group>";
+		};
+		FF2517A97805FBDB1DDE055A /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				4CEEA41994BA84645AE147ED /* HomeViewController.swift */,
+				FD253EB613538EB183AB06CF /* HomeViewModel.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FC34048F39C0FDF8E2DF5FA8 /* DidiDada */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4001191744978063A677FEE /* Build configuration list for PBXNativeTarget "DidiDada" */;
+			buildPhases = (
+				0C7D44904B366650B44FE284 /* [CP] Check Pods Manifest.lock */,
+				740CF14FAB2923381DD41DA6 /* Sources */,
+				742DF2E7242D53B40B4C99CC /* Frameworks */,
+				47E1CB57AD3C8317BA7066F1 /* Resources */,
+				3E9B33BF4FA141EB51460F90 /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DidiDada;
+			productName = DidiDada;
+			productReference = D0948BF1E3AB4A218CF0D8FA /* DidiDada.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1B397C0CC7912DFB43063F68 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FC34048F39C0FDF8E2DF5FA8 = {
+						DevelopmentTeam = 97823NRLY3;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = DC956716E84654B370C08194 /* Build configuration list for PBXProject "DidiDada" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9782F2AAFAB3F6712485B762;
+			productRefGroup = 0B7E61A936A2013F87D3EFE3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FC34048F39C0FDF8E2DF5FA8 /* DidiDada */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		47E1CB57AD3C8317BA7066F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D64E4F3755D67B1890B1C24 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		0C7D44904B366650B44FE284 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-DidiDada-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		3E9B33BF4FA141EB51460F90 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DidiDada/Pods-DidiDada-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/Alamofire/Alamofire.bundle",
+				"${PODS_ROOT}/KafkaRefresh/KafkaRefresh/Resource/Image.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/Kingfisher/Kingfisher.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RxCocoa/RxCocoa_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RxRelay/RxRelay_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/RxSwift/RxSwift_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/SnapKit/SnapKit_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/SwifterSwift/SwifterSwift_Privacy.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Alamofire.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Image.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Kingfisher.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RxCocoa_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RxRelay_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RxSwift_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SnapKit_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/SwifterSwift_Privacy.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DidiDada/Pods-DidiDada-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		740CF14FAB2923381DD41DA6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				33F31B37E7BD93B6E4A558FB /* AppContext.swift in Sources */,
+				F1AA08DADC5C4450A79183F1 /* AppDelegate.swift in Sources */,
+				C6939CF35F82EB456FC2CFE0 /* AppRouter.swift in Sources */,
+				BF3A240048AB18A05459E525 /* MainTabBarController.swift in Sources */,
+				30E0AD98ECF9F48425B9EAF9 /* SceneDelegate.swift in Sources */,
+				1BD17B997F0F5E1A88732627 /* BiliClient.swift in Sources */,
+				59612B38EF55E084C12C24BF /* BiliEndpoint.swift in Sources */,
+				2C53EAEBC0F287D0C1A9DD08 /* BiliError.swift in Sources */,
+				589CD361A5C46F1342A2D085 /* BiliModels.swift in Sources */,
+				E96211ADE02A55476DC741A5 /* CookieStore.swift in Sources */,
+				03D35951BB7D884459A1A114 /* LoginService.swift in Sources */,
+				49CEAE94DE244A6DEABDFCC4 /* WBISigner.swift in Sources */,
+				A5AB8C867814F3F675EF6E0A /* BiliColor.swift in Sources */,
+				879252179908484E3FDE9A47 /* BiliFont.swift in Sources */,
+				28C8F0B1599D7932E7584BAC /* ThemeManager.swift in Sources */,
+				0DF89D3B5925A13D93392C86 /* BaseViewController.swift in Sources */,
+				8AB86CAE2872B8D4508D193B /* RefreshController.swift in Sources */,
+				AEC6093B8EC9B579B3BD2378 /* StateView.swift in Sources */,
+				9113ACC508A89E0E722B9F77 /* VideoCardCell.swift in Sources */,
+				D33E6FDD952B9263F3FEC8A0 /* UIKitExtensions.swift in Sources */,
+				BC59FDFEAD3F0AF406D9D863 /* CommentsViewController.swift in Sources */,
+				A68C6140A16E045B63A7F469 /* DynamicCell.swift in Sources */,
+				43ECD688AAF2D20F4B67629E /* DynamicViewController.swift in Sources */,
+				C77F284CA647BC7E4709C000 /* HomeViewController.swift in Sources */,
+				7F078F347AE717C37FB1AB97 /* HomeViewModel.swift in Sources */,
+				4A24A7BF65827C7B30CCDA0A /* LoginViewController.swift in Sources */,
+				85596BF33160678DB435397E /* ProfileViewController.swift in Sources */,
+				9F4351F581E07D5D970A4A22 /* RankingsViewController.swift in Sources */,
+				F7187650617EC8DF842C42B7 /* SearchViewController.swift in Sources */,
+				35AB63655F3FCF44E156DDE8 /* SearchViewModel.swift in Sources */,
+				24FB447D3D435C05344419BF /* SettingsViewController.swift in Sources */,
+				76FE89DD73B382C4F29E9A89 /* UserViewController.swift in Sources */,
+				EFCACDEF3A837656C0E3ACD9 /* VideoDetailViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6B543A6B30E7B91EAB21742A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3B6EE0F2D428E1AE0739106B /* Pods-DidiDada.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97823NRLY3;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DidiDada/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kian.dididada;
+				PRODUCT_NAME = DidiDada;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		71F8FE36F510E1540BB3FCF6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 40ED71BD1018379704568124 /* Pods-DidiDada.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 97823NRLY3;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DidiDada/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kian.dididada;
+				PRODUCT_NAME = DidiDada;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		90075799243D56A7150586FE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9C47AF9B7FFDBD537D52A5A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A4001191744978063A677FEE /* Build configuration list for PBXNativeTarget "DidiDada" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71F8FE36F510E1540BB3FCF6 /* Release */,
+				6B543A6B30E7B91EAB21742A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DC956716E84654B370C08194 /* Build configuration list for PBXProject "DidiDada" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				90075799243D56A7150586FE /* Debug */,
+				9C47AF9B7FFDBD537D52A5A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1B397C0CC7912DFB43063F68 /* Project object */;
+}
