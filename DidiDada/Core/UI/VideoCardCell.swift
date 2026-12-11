@@ -81,7 +81,7 @@ final class VideoCardCell: UICollectionViewCell {
         statLabel.snp.makeConstraints { make in
             make.top.equalTo(upLabel.snp.bottom).offset(3)
             make.leading.trailing.equalToSuperview().inset(8)
-            make.bottom.equalToSuperview().offset(-8)
+            make.bottom.equalToSuperview().offset(-8).priority(999)
         }
     }
 

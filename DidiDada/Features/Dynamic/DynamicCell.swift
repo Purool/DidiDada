@@ -81,7 +81,7 @@ final class DynamicCell: UITableViewCell {
             make.top.equalToSuperview().offset(12)
             make.leading.equalToSuperview().offset(16)
             make.trailing.equalToSuperview().offset(-16)
-            make.bottom.equalToSuperview().offset(-12)
+            make.bottom.equalToSuperview().offset(-12).priority(999)
         }
 
         avatarView.snp.makeConstraints { make in

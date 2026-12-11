@@ -185,7 +185,7 @@ final class CommentCell: UITableViewCell {
         likeLabel.snp.makeConstraints { make in
             make.leading.equalTo(nameLabel)
             make.top.equalTo(messageLabel.snp.bottom).offset(8)
-            make.bottom.equalToSuperview().offset(-12)
+            make.bottom.equalToSuperview().offset(-12).priority(999)
         }
     }
 

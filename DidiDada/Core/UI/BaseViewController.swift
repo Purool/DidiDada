@@ -2,7 +2,7 @@ import UIKit
 import RxSwift
 
 class BaseViewController: UIViewController {
-    let disposeBag = DisposeBag()
+    var disposeBag = DisposeBag()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -17,6 +17,14 @@ class BaseViewController: UIViewController {
 
     override var preferredStatusBarStyle: UIStatusBarStyle {
         traitCollection.userInterfaceStyle == .dark ? .lightContent : .default
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        let leaving = isMovingFromParent || navigationController?.isBeingDismissed == true
+        if leaving {
+            disposeBag = DisposeBag()
+        }
     }
 
     func showError(_ error: Error) {

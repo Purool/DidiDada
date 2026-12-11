@@ -32,6 +32,23 @@ final class VideoDetailViewController: BaseViewController {
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
 
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        guard isMovingFromParent || navigationController?.isBeingDismissed == true else { return }
+        releasePlayer()
+    }
+
+    deinit {
+        releasePlayer()
+    }
+
+    private func releasePlayer() {
+        player?.pause()
+        player?.replaceCurrentItem(with: nil)
+        playerViewController.player = nil
+        player = nil
+    }
+
     override func setupUI() {
         navigationItem.largeTitleDisplayMode = .never
         scrollView.backgroundColor = BiliColor.bgBase
@@ -325,7 +342,7 @@ final class RelatedVideoView: UIView {
 
         addSubviews(cover, titleLabel, upLabel)
         cover.snp.makeConstraints { make in
-            make.leading.top.bottom.equalToSuperview()
+            make.leading.centerY.equalToSuperview()
             make.width.equalTo(130)
             make.height.equalTo(73)
         }

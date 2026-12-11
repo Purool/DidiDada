@@ -138,6 +138,9 @@ final class HomeViewController: BaseViewController {
         imageView.layer.cornerRadius = 16
         imageView.backgroundColor = BiliColor.skeleton
         imageView.isUserInteractionEnabled = true
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        imageView.widthAnchor.constraint(equalToConstant: 32).isActive = true
+        imageView.heightAnchor.constraint(equalToConstant: 32).isActive = true
         imageView.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(openProfile)))
         navigationItem.rightBarButtonItem = UIBarButtonItem(customView: imageView)
 
