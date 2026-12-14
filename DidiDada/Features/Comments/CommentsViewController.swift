@@ -10,6 +10,10 @@ final class CommentsViewController: BaseViewController {
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let stateView = StateView()
     private let refreshController = RefreshController()
+    private let inputBar = UIView()
+    private let textField = UITextField()
+    private let sendButton = UIButton(type: .system)
+    private var bottomConstraint: Constraint!
     private var dataSource: UITableViewDiffableDataSource<Int, CommentItem>!
     private var comments: [CommentItem] = []
     private var page = 1
@@ -42,12 +46,47 @@ final class CommentsViewController: BaseViewController {
         tableView.estimatedRowHeight = 110
         tableView.register(CommentCell.self, forCellReuseIdentifier: CommentCell.reuseID)
         tableView.delegate = self
-        view.addSubviews(tableView, stateView)
+
+        inputBar.backgroundColor = BiliColor.bgCard
+        textField.backgroundColor = BiliColor.bgElevated
+        textField.textColor = BiliColor.textPrimary
+        textField.font = BiliFont.body(14)
+        textField.placeholder = "发一条评论…"
+        textField.layer.cornerRadius = 18
+        textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 12, height: 1))
+        textField.leftViewMode = .always
+        textField.returnKeyType = .send
+        textField.delegate = self
+        sendButton.setTitle("发送", for: .normal)
+        sendButton.titleLabel?.font = BiliFont.body(14, weight: .semibold)
+        sendButton.setTitleColor(BiliColor.brand, for: .normal)
+        sendButton.addTarget(self, action: #selector(sendComment), for: .touchUpInside)
+        inputBar.addSubviews(textField, sendButton)
+
+        view.addSubviews(tableView, stateView, inputBar)
+        inputBar.snp.makeConstraints { make in
+            make.leading.trailing.equalToSuperview()
+            make.height.equalTo(56)
+            bottomConstraint = make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom).constraint
+        }
         tableView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+            make.top.leading.trailing.equalToSuperview()
+            make.bottom.equalTo(inputBar.snp.top)
         }
         stateView.snp.makeConstraints { make in
-            make.edges.equalToSuperview()
+            make.top.leading.trailing.equalToSuperview()
+            make.bottom.equalTo(inputBar.snp.top)
+        }
+        textField.snp.makeConstraints { make in
+            make.leading.equalToSuperview().offset(12)
+            make.centerY.equalToSuperview()
+            make.height.equalTo(36)
+            make.trailing.equalTo(sendButton.snp.leading).offset(-8)
+        }
+        sendButton.snp.makeConstraints { make in
+            make.trailing.equalToSuperview().offset(-12)
+            make.centerY.equalToSuperview()
+            make.width.equalTo(48)
         }
         stateView.onRetry = { [weak self] in
             self?.load(reset: true)
@@ -56,6 +95,9 @@ final class CommentsViewController: BaseViewController {
         refreshController.onRefresh = { [weak self] in
             self?.load(reset: true)
         }
+
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillChange(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardWillHide), name: UIResponder.keyboardWillHideNotification, object: nil)
 
         dataSource = UITableViewDiffableDataSource<Int, CommentItem>(tableView: tableView) { tableView, indexPath, item in
             let cell = tableView.dequeueReusableCell(withIdentifier: CommentCell.reuseID, for: indexPath) as! CommentCell
@@ -66,6 +108,45 @@ final class CommentsViewController: BaseViewController {
 
     override func bindViewModel() {
         load(reset: true)
+    }
+
+    deinit {
+        NotificationCenter.default.removeObserver(self)
+    }
+
+    @objc private func sendComment() {
+        guard AppContext.shared.cookieStore.isLoggedIn else {
+            AppRouter.shared.presentLogin(from: self)
+            return
+        }
+        guard let text = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return }
+        sendButton.isEnabled = false
+        client.sendComment(oid: resolvedOID, type: type, message: text)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onSuccess: { [weak self] in
+                guard let self else { return }
+                self.sendButton.isEnabled = true
+                self.textField.text = nil
+                self.textField.resignFirstResponder()
+                self.showToast("评论已发送")
+                self.load(reset: true)
+            }, onFailure: { [weak self] error in
+                self?.sendButton.isEnabled = true
+                self?.showError(error)
+            })
+            .disposed(by: disposeBag)
+    }
+
+    @objc private func keyboardWillChange(_ notification: Notification) {
+        guard let frame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect else { return }
+        let height = max(0, view.bounds.maxY - frame.minY)
+        bottomConstraint.update(offset: -height)
+        UIView.animate(withDuration: 0.25) { self.view.layoutIfNeeded() }
+    }
+
+    @objc private func keyboardWillHide() {
+        bottomConstraint.update(offset: 0)
+        UIView.animate(withDuration: 0.25) { self.view.layoutIfNeeded() }
     }
 
     private func load(reset: Bool) {
@@ -122,6 +203,13 @@ final class CommentsViewController: BaseViewController {
                 self.stateView.show(.error((error as? BiliError)?.errorDescription ?? "加载失败"))
             })
             .disposed(by: disposeBag)
+    }
+}
+
+extension CommentsViewController: UITextFieldDelegate {
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        sendComment()
+        return true
     }
 }
 

@@ -11,6 +11,8 @@ final class VideoDetailViewController: BaseViewController {
     private let contentStack = UIStackView()
     private let playerContainer = UIView()
     private let playerViewController = AVPlayerViewController()
+    private let danmakuView = DanmakuOverlayView()
+    private let danmakuService = DanmakuService()
     private let stateView = StateView()
     private let titleLabel = UILabel()
     private let statsLabel = UILabel()
@@ -18,16 +20,20 @@ final class VideoDetailViewController: BaseViewController {
     private let descriptionLabel = UILabel()
     private let actionStack = UIStackView()
     private let relatedStack = UIStackView()
+    private let seasonTitleLabel = UILabel()
+    private let seasonStack = UIStackView()
     private let commentsButton = UIButton(type: .system)
     private var player: AVPlayer?
     private var detail: VideoDetail?
     private var isLiked = false
     private var isDescriptionExpanded = false
+    private var isDanmakuEnabled = true
 
     init(bvid: String) {
         self.bvid = bvid
         super.init(nibName: nil, bundle: nil)
         title = "视频详情"
+        hidesBottomBarWhenPushed = true
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
@@ -47,6 +53,7 @@ final class VideoDetailViewController: BaseViewController {
         player?.replaceCurrentItem(with: nil)
         playerViewController.player = nil
         player = nil
+        danmakuView.clear()
     }
 
     override func setupUI() {
@@ -92,6 +99,14 @@ final class VideoDetailViewController: BaseViewController {
             make.edges.equalToSuperview()
         }
         playerViewController.didMove(toParent: self)
+        playerContainer.addSubview(danmakuView)
+        danmakuView.snp.makeConstraints { make in
+            make.edges.equalToSuperview()
+        }
+        let doubleTap = UITapGestureRecognizer(target: self, action: #selector(playerDoubleTapped(_:)))
+        doubleTap.numberOfTapsRequired = 2
+        playerViewController.contentOverlayView?.addGestureRecognizer(doubleTap)
+        navigationItem.rightBarButtonItem = UIBarButtonItem(title: "弹幕开", style: .plain, target: self, action: #selector(danmakuToggled))
 
         titleLabel.font = BiliFont.title(18, weight: .bold)
         titleLabel.textColor = BiliColor.textPrimary
@@ -131,6 +146,16 @@ final class VideoDetailViewController: BaseViewController {
         commentsButton.contentHorizontalAlignment = .left
         commentsButton.addTarget(self, action: #selector(commentsTapped), for: .touchUpInside)
         contentStack.addArrangedSubview(commentsButton)
+
+        seasonTitleLabel.font = BiliFont.title(16, weight: .bold)
+        seasonTitleLabel.textColor = BiliColor.textPrimary
+        seasonTitleLabel.isHidden = true
+        contentStack.addArrangedSubview(seasonTitleLabel)
+
+        seasonStack.axis = .vertical
+        seasonStack.spacing = 12
+        seasonStack.isHidden = true
+        contentStack.addArrangedSubview(seasonStack)
 
         let relatedTitle = UILabel()
         relatedTitle.text = "相关推荐"
@@ -191,6 +216,19 @@ final class VideoDetailViewController: BaseViewController {
                             part: $0.part ?? "",
                             duration: $0.duration?.wrappedValue ?? 0
                         )
+                    },
+                    seasonTitle: detail.ugcSeason?.title ?? "",
+                    seasonVideos: (detail.ugcSeason?.sections ?? []).flatMap { $0.episodes ?? [] }.compactMap { ep in
+                        guard let bvid = ep.bvid ?? ep.arc?.bvid, !bvid.isEmpty else { return nil }
+                        return VideoItem(
+                            bvid: bvid,
+                            title: ep.title ?? ep.arc?.title ?? "加载失败",
+                            coverURL: VideoMapper.url(from: ep.arc?.pic),
+                            upName: detail.owner?.name ?? "未知 UP 主",
+                            viewCount: ep.arc?.stat?.view?.wrappedValue ?? 0,
+                            danmakuCount: ep.arc?.stat?.danmaku?.wrappedValue ?? 0,
+                            duration: ep.arc?.duration.map { VideoMapper.secondsText($0.wrappedValue) } ?? ""
+                        )
                     }
                 )
                 return self.client.request(.playURL(bvid: self.bvid, cid: Int64(cid), qn: 64))
@@ -209,6 +247,7 @@ final class VideoDetailViewController: BaseViewController {
                 }
                 self.stateView.hide()
                 self.preparePlayer(url: url)
+                self.loadDanmaku(cid: detail.firstCID)
                 self.loadRelated()
             }, onFailure: { [weak self] error in
                 guard let self else { return }
@@ -223,6 +262,21 @@ final class VideoDetailViewController: BaseViewController {
         authorLabel.text = detail.ownerName
         descriptionLabel.text = detail.desc.isEmpty ? "暂无简介" : detail.desc
         commentsButton.setTitle("查看全部评论", for: .normal)
+
+        seasonStack.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        let hasSeason = !detail.seasonVideos.isEmpty
+        seasonTitleLabel.isHidden = !hasSeason
+        seasonStack.isHidden = !hasSeason
+        if hasSeason {
+            seasonTitleLabel.text = detail.seasonTitle.isEmpty ? "合集" : "合集 · \(detail.seasonTitle)"
+            for video in detail.seasonVideos.prefix(8) {
+                let row = RelatedVideoView(video: video)
+                row.onTap = { [weak self] in
+                    self?.navigationController?.pushViewController(VideoDetailViewController(bvid: video.bvid), animated: true)
+                }
+                seasonStack.addArrangedSubview(row)
+            }
+        }
     }
 
     private func preparePlayer(url: URL) {
@@ -238,7 +292,35 @@ final class VideoDetailViewController: BaseViewController {
         let player = AVPlayer(playerItem: item)
         playerViewController.player = player
         self.player = player
+        danmakuView.attach(player: player)
         player.play()
+    }
+
+    private func loadDanmaku(cid: Int64?) {
+        guard let cid else { return }
+        danmakuService.load(cid: cid)
+            .observe(on: MainScheduler.instance)
+            .subscribe(onSuccess: { [weak self] items in
+                self?.danmakuView.set(items: items)
+            })
+            .disposed(by: disposeBag)
+    }
+
+    @objc private func playerDoubleTapped(_ gesture: UITapGestureRecognizer) {
+        guard let player else { return }
+        let forward = gesture.location(in: gesture.view).x >= (gesture.view?.bounds.midX ?? 0)
+        let current = player.currentTime().seconds
+        let target = current + (forward ? 10 : -10)
+        let duration = player.currentItem?.duration.seconds ?? 0
+        let bounded = max(0, duration.isFinite && duration > 0 ? min(target, duration) : target)
+        player.seek(to: CMTime(seconds: bounded, preferredTimescale: 600), toleranceBefore: .zero, toleranceAfter: .zero)
+        showToast(forward ? "前进 10 秒" : "后退 10 秒")
+    }
+
+    @objc private func danmakuToggled() {
+        isDanmakuEnabled.toggle()
+        danmakuView.isEnabled = isDanmakuEnabled
+        navigationItem.rightBarButtonItem?.title = isDanmakuEnabled ? "弹幕开" : "弹幕关"
     }
 
     private func loadRelated() {
